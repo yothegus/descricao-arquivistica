@@ -1,8 +1,8 @@
-# Descrição Arquivística
+# Descricao Arquivistica
 
 Descrição arquivística multinível no Obsidian, conforme a **NOBRADE**, a **ISAAR(CPF)**, a **ISDIAH** e a **ISDF**: árvore de arranjo, validação pelas normas, vocabulários controlados, medidas do 1.5 somadas automaticamente, e importação e exportação em **EAD 2002** e **EAC-CPF**. Tudo fica nas suas notas, sem servidor e sem depender do AtoM.
 
-No diretório de plugins do Obsidian, o nome aparece sem acentos (Descricao Arquivistica), como pedem as regras do diretório.
+O nome sem acentos segue as regras do diretório de plugins do Obsidian. Nas telas e nas exportações do plugin, ele aparece como Descrição Arquivística.
 
 ## O que o plugin faz
 
@@ -18,9 +18,9 @@ No diretório de plugins do Obsidian, o nome aparece sem acentos (Descricao Arqu
 - **Exportação** em EAD 2002 (com escolha do escopo) e EAC-CPF 2010.
 - **Importação** de EAD 2002, EAC-CPF 2010 e de uma planilha CSV feita a partir do modelo do plugin. Nada é sobrescrito, e um relatório mostra o que foi criado e pulado.
 
-## Instalação
+## Instalação (Installation)
 
-**Pelo Obsidian**, depois que o plugin for aceito no diretório: Configurações → Plugins da comunidade → Procurar → "Descricao Arquivistica" → Instalar → Ativar.
+**Pelo Obsidian:** Configurações → Plugins da comunidade → Procurar → "Descricao Arquivistica" → Instalar → Ativar.
 
 **Manual:**
 
@@ -30,7 +30,7 @@ No diretório de plugins do Obsidian, o nome aparece sem acentos (Descricao Arqu
 
 Requer Obsidian 1.7.2 ou mais novo, no computador ou no celular.
 
-## Primeiros passos
+## Como usar (Usage)
 
 1. Abra a paleta de comandos e rode "Nova descrição: Fundo (nível 1)" ou "Nova descrição: Coleção (nível 1)".
 2. Preencha os campos pelo painel de propriedades ou pelo botão "Abrir formulário dos campos" no topo da nota.

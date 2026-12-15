@@ -1,5 +1,12 @@
 # Mudanças
 
+## 1.0.1 (2026-12-15)
+
+Ajustes apontados pela revisão automática do diretório de plugins.
+
+- Configurações: no Obsidian anterior à 1.13, salvar os acréscimos locais às listas do 1.5 atualiza a contagem sem redesenhar a aba.
+- README: título igual ao nome do manifest e seções de instalação e uso identificadas.
+
 ## 1.0.0 (2026-12-15)
 
 Primeira versão pública.

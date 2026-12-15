@@ -127,9 +127,12 @@ export class AbaConfiguracoes extends PluginSettingTab {
 			.setName(NOME_VOCABULARIOS)
 			.setDesc(DESCRICAO_VOCABULARIOS)
 			.addButton((b) => b.setButtonText("Configurar").onClick(() => abrirConfiguracaoVocabularios(this.app)));
-		new Setting(containerEl)
-			.setName(NOME_LISTAS)
-			.setDesc(`${DESCRICAO_LISTAS} ${resumoListas(this.plugin.configuracoes.listasLocais)}`)
-			.addButton((b) => b.setButtonText("Editar").onClick(() => this.abrirListas(() => this.display())));
+		const listas = new Setting(containerEl).setName(NOME_LISTAS);
+		// Atualiza só a contagem depois de salvar, sem redesenhar a aba.
+		const descrever = (): void => {
+			listas.setDesc(`${DESCRICAO_LISTAS} ${resumoListas(this.plugin.configuracoes.listasLocais)}`);
+		};
+		descrever();
+		listas.addButton((b) => b.setButtonText("Editar").onClick(() => this.abrirListas(descrever)));
 	}
 }
