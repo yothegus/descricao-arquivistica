@@ -44,11 +44,15 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/esquemas"
           cd "$RUNNER_TEMP/esquemas"
-          # DTD da EAD 2002 e esquemas auxiliares (xlink, xml) do repositório do AtoM; EAC-CPF 2010 da Staatsbibliothek zu Berlin.
+          # DTD da EAD 2002 e esquemas xlink e xml: repositório do AtoM. EAC-CPF 2010: repositório da SAA.
           curl -fsSL -o ead.dtd https://raw.githubusercontent.com/artefactual/atom/qa/2.x/ead.dtd
           for f in xlink.xsd xml.xsd; do
             curl -fsSL -o "$f" "https://raw.githubusercontent.com/artefactual/atom/qa/2.x/data/xsd/$f"
           done
-          curl -fsSL -o cpf.xsd https://eac.staatsbibliothek-berlin.de/schema/cpf.xsd
+          curl -fsSL -o cpf.xsd https://raw.githubusercontent.com/SAA-SDT/eac-cpf-schema/pre-revision-files/cpf.xsd
+          # O lxml não busca importações na rede: aponta as duas para as cópias locais.
+          sed -i -e 's#schemaLocation="http://www.loc.gov/standards/xlink/xlink.xsd"#schemaLocation="xlink.xsd"#' \
+                 -e 's#schemaLocation="http://www.w3.org/2007/08/xml.xsd"#schemaLocation="xml.xsd"#' cpf.xsd
+          grep -c 'schemaLocation="x[a-z]*\.xsd"' cpf.xsd | grep -qx 2
       - run: pip install lxml
       - run: python -I scripts/validar_xml.py "$RUNNER_TEMP/esquemas/ead.dtd" "$RUNNER_TEMP/esquemas/cpf.xsd" "$RUNNER_TEMP/xml"
