@@ -44,9 +44,11 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/esquemas"
           cd "$RUNNER_TEMP/esquemas"
+          # DTD da EAD 2002 e esquemas auxiliares (xlink, xml) do repositório do AtoM; EAC-CPF 2010 da Staatsbibliothek zu Berlin.
           curl -fsSL -o ead.dtd https://raw.githubusercontent.com/artefactual/atom/qa/2.x/ead.dtd
-          for f in cpf.xsd xlink.xsd xml.xsd; do
-            curl -fsSL -o "$f" "https://eac.staatsbibliothek-berlin.de/schema/$f"
+          for f in xlink.xsd xml.xsd; do
+            curl -fsSL -o "$f" "https://raw.githubusercontent.com/artefactual/atom/qa/2.x/data/xsd/$f"
           done
+          curl -fsSL -o cpf.xsd https://eac.staatsbibliothek-berlin.de/schema/cpf.xsd
       - run: pip install lxml
       - run: python -I scripts/validar_xml.py "$RUNNER_TEMP/esquemas/ead.dtd" "$RUNNER_TEMP/esquemas/cpf.xsd" "$RUNNER_TEMP/xml"
