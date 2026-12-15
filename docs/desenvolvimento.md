@@ -77,4 +77,4 @@ SAIDA_TESTES=/tmp/xml npm test
 python -I scripts/validar_xml.py <ead.dtd> <cpf.xsd> /tmp/xml
 ```
 
-A DTD da EAD 2002 e o esquema EAC-CPF 2010 (`cpf.xsd`, com `xlink.xsd` e `xml.xsd` na mesma pasta) não fazem parte do repositório. O workflow `verificacao.yml` baixa os dois e faz essa validação a cada push.
+A DTD da EAD 2002 e o esquema EAC-CPF 2010 (`cpf.xsd`, com `xlink.xsd` e `xml.xsd` na mesma pasta) não fazem parte do repositório. O workflow `verificacao.yml` baixa os dois e faz essa validação a cada push; o passo "Baixar a DTD e o esquema" mostra de onde vêm os arquivos. O `cpf.xsd` original importa `xlink.xsd` e `xml.xsd` por endereços remotos, e o lxml não os busca na rede: aponte as duas `xs:import` para as cópias locais, como faz o workflow.
