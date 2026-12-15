@@ -1,0 +1,7 @@
+descricao propriedades 35 / 35 seções 19 / 19
+entidade propriedades 27 / 27 seções 9 / 9
+instituicao propriedades 17 / 17 seções 17 / 17
+funcao propriedades 22 / 22 seções 7 / 7
+faltam 0 sobram 0 maior tooltip 354 caracteres: Texto da dimensão. Com a medida estruturada (quantidade, unidade de medida, formato, duração) preenchida aqui ou nos níveis inferiores, pode ficar vazio: a exportação usa a soma, e o comando de preencher o 1.5 escreve o texto. Use-o também para complementos (caixas, centímetros). Ex.: Filmográficos 12 fitas videomagnéticas (VHS); duração total 34:20:00
+Identificador único desta nota, conforme convenções locais ou nacionais. Para uso internacional, comece pelo código do país. Ex.: BR RJANRIO E-0001
+Link para a descrição (ISDIAH) da instituição que criou ou mantém esta nota. Ex.: [[Arquivo Nacional]]

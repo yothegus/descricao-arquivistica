@@ -1,0 +1,39 @@
+== endereços
+  file:///C:\Users\Usuario\Downloads\ATA DE REUNIÃO DO CONSELHO 1892.pdf
+    → file:///C:/Users/Usuario/Downloads/ATA%20DE%20REUNI%C3%83O%20DO%20CONSELHO%201892.pdf  | rótulo: ATA DE REUNIÃO DO CONSELHO 1892.pdf
+  C:\Acervo\Fita 12 (cópia).mp4
+    → file:///C:/Acervo/Fita%2012%20(c%C3%B3pia).mp4  | rótulo: Fita 12 (cópia).mp4
+  \\servidor\acervo\a.mp4
+    → file://servidor/acervo/a.mp4  | rótulo: a.mp4
+  /home/u/Vídeos/a.mkv
+    → file:///home/u/V%C3%ADdeos/a.mkv  | rótulo: a.mkv
+  [Fita 12](<file:///C:/A B.mkv>)
+    → file:///C:/A%20B.mkv  | rótulo: Fita 12
+  https://x.org/a b.mp4
+    → https://x.org/a%20b.mp4  | rótulo: a b.mp4
+  Pasta X
+    → null
+== bloco nos modelos: todos os níveis
+comBloco: "---\n```objetos-digitais\n```\n\n\n# 3 Área\n" | idempotente: true | sem quebra final: "---\na: 1\n---\n```objetos-digitais\n```\n\n"
+== termos em uso
+-- sem filtro
+  8.1 Assunto tópico (4)
+    Curso de especialização | Fora do vocabulário | 1
+    Curso de graduação | 2
+    DESENHO ANIMADO | Grafia: Desenho animado | 1
+    Graduação | Use: Curso de graduação | 1
+  8.1 Área geográfica (2)
+    MARINGÁ (PR) | Grafia: Maringá (PR) | 1
+    Maringá (PR) | 1
+  8.1 Entidade (2)
+    Fulano de Tal | 1
+    Universidade Estadual de Maringá (Entidade coletiva) | 1
+-- filtro 'maringa'
+  8.1 Área geográfica (2)
+    MARINGÁ (PR) | Grafia: Maringá (PR) | 1
+    Maringá (PR) | 1
+  8.1 Entidade (1)
+    Universidade Estadual de Maringá (Entidade coletiva) | 1
+-- nomes, item vinculado: Abrir o registro vinculado ; Processo de criaçãoBR UNI SEC SER PRO
+-- abertos ao clicar: Universidade Estadual de Maringá (Entidade coletiva).md ; 04 Processo UNI.md
+-- 'Curso de graduação' usado em: 05 Item UNIBR UNI SEC SER PRO ITE ; Processo de criaçãoBR UNI SEC SER PRO

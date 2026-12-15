@@ -1,0 +1,46 @@
+TOTAL: 10 erros, 22 avisos, 12 registros
+
+[?] BR A B | T  (1)
+   E  Nível de descrição inválido: "caixa"; use: acervo, acervo_subunidade, fundo, colecao, secao, subsecao, serie, subserie, dossie, processo, item (NOBRADE 1.4).
+[Instituição] BR RJAN | Arquivo Nacional (Brasil)  (2)
+   E  Obrigatório não preenchido: 2.1 Endereço(s) (ISDIAH 5.2.1).
+   a  Seção fora do esquema: "## 5.3.1 História da instituição com acervo arquivístico".
+[Série] BR RJAN | Serie incompleta  (7)
+   E  Obrigatório não preenchido: 1.2 Título (NOBRADE 1.2).
+   E  Obrigatório não preenchido: 1.5 Dimensão e suporte (NOBRADE 1.5).
+   a  1.3 Data inicial (ISO 8601): "1890-13" não está em ISO 8601 (AAAA, AAAA-MM ou AAAA-MM-DD).
+   a  1.3 Data tópica não se aplica ao nível Série (NOBRADE 1.3.1).
+   a  2.3 Colecionador não se aplica ao nível Série (NOBRADE 2.3.2).
+   a  1.1 Código de referência incompleto: "BR RJAN"; esperado país, entidade custodiadora e unidade (NOBRADE 1.1).
+   a  1.1 Código de referência "BR RJAN" não começa pelo código do nível superior "BR RJAN FP".
+[Série] BR RJAN FP.9 | Série errada  (2)
+   a  1.1 Código de referência "BR RJAN FP.9" não começa pelo código do nível superior "BR RJAN FP.2.1".
+   E  Série não pode ficar sob Dossiê (NOBRADE, Apêndice A).
+[Item] BR RJAN X.1 | Item solto  (1)
+   E  Item documental sem nível superior (parent_id vazio); admitidos: Dossiê, Processo (NOBRADE, Apêndice A).
+[Fundo] RJAN FP2 | Fundo  (10)
+   a  Propriedade fora do esquema NOBRADE: "campo_extra".
+   E  Obrigatório não preenchido: 4.1 Condições de acesso (NOBRADE 4.1).
+   a  1.5 Gêneros documentais: "textuais" fora do vocabulário: bibliográfico, cartográfico, eletrônico, filmográfico, iconográfico, micrográfico, sonoro, textual, tridimensional.
+   a  1.5 Suportes deveria ser uma lista.
+   a  2.1 Nome(s) do(s) produtor(es): "Peixoto, Floriano" não é link; use [[...]] para vincular ao registro.
+   a  2.1 Nome(s) do(s) produtor(es): link sem aspas; escreva "[[Peixoto]]".
+   a  2.1 Nome(s) do(s) produtor(es): [[Nao existe]] não existe no cofre.
+   a  2.1 Nome(s) do(s) produtor(es): [[Fundo OK]] não é registro de autoridade (ISAAR).
+   a  1.1 Código de referência deve começar pelo código do país, ex.: BR (NOBRADE 1.1; ISO 3166).
+   a  Seção fora do esquema: "## 3.9 Seção inventada".
+[Entidade] - | Peixoto, Floriano Vieira, 1839-1895  (6)
+   E  Obrigatório não preenchido: 4.1 Identificador do registro de autoridade (ISAAR(CPF) 5.4.1).
+   E  1.1 Tipo de entidade: "pessoa física" fora do vocabulário: entidade coletiva, pessoa, família.
+   a  2.1 Data final (ISO 8601): "1895-06-31" não está em ISO 8601 (AAAA, AAAA-MM ou AAAA-MM-DD).
+   a  3.2 Relacionamento hierárquico: superior: [[Fundo OK]] não é registro de autoridade (ISAAR).
+   a  4.4 Status: "rascunho" fora do vocabulário: preliminar, final, revisada, obsoleta.
+   a  4.6 Data de criação: "01/12/2026" não é data AAAA-MM-DD.
+[?] - | Tipo errado  (1)
+   E  tipo_registro desconhecido: "descrição" (use descricao, entidade, instituicao, funcao).
+[Fundo] BR RJAN FP | Floriano Peixoto  (0)
+[Série] BR RJAN FP.2 | Correspondência  (0)
+[Dossiê] BR RJAN FP.2.1 | Telegramas  (1)
+   a  Data inicial (1890) posterior à data final (1889).
+[Função] F1 | Arrecadar  (1)
+   a  3.3 Relacionamento hierárquico: superior: [[Arquivo Nacional]] não é função (ISDF).

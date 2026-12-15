@@ -1,0 +1,12 @@
+sem vocabulário — botões: nenhum
+com vocabulário — botões: pa_assuntos
+seletor: Termo para ponto de acesso: assunto tópico (busca também nas remissivas)
+busca 'anan': Abacaxi ⟵ Ananás
+pa_assuntos gravado: ["Abacaxi"] | aviso: "Ananás" é remissiva; "Abacaxi" incluído em ponto de acesso: assunto tópico.
+botão em pa_lugares (vocabulário só de assuntos): ausente
+seletor em pa_lugares: Nenhum vocabulário para o ponto de acesso área geográfica. Os vocabulários importados não controlam área geográfica. Ligue-o pelo comando "Configurar pontos de acesso dos vocabulários" ou nas configurações do plugin.
+validação:
+  erro: 8.1 Ponto de acesso: área geográfica: o link para o arquivo "Vocabulários/vocabulario_a.json" não é um termo. Apague-o e ligue um vocabulário para este ponto de acesso pelo comando "Configurar pontos de acesso dos vocabulários" e escolha o termo.
+guia — botões de termo: 8.1 Ponto de acesso: assunto tópico
+vocabulário removido — botões no painel: nenhum | no guia: 0
+após descarregar — botões: nenhum | classe: (nenhuma)

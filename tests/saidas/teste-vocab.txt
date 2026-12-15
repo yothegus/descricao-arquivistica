@@ -1,0 +1,43 @@
+a {
+  linhas: 17,
+  termos: 14,
+  repetidasUnidas: 1,
+  ignoradasStatus: 1,
+  semTermo: 1,
+  remissivas: 6,
+  remissivasConflitantes: 1,
+  genericosCalculados: 5,
+  referenciasSemTermo: 1
+}
+b {
+  linhas: 10,
+  termos: 10,
+  repetidasUnidas: 0,
+  ignoradasStatus: 0,
+  semTermo: 0,
+  remissivas: 4,
+  remissivasConflitantes: 0,
+  genericosCalculados: 3,
+  referenciasSemTermo: 0
+}
+tamanho JSON KB: 1 1
+ida e volta igual: true true
+consultar assunto "Abacaxi" → preferido → Abacaxi [voc-a] id=2
+consultar assunto "abacaxi" → grafia → Abacaxi [voc-a] id=2
+consultar assunto "Ananás" → remissiva → Abacaxi [voc-a] id=2
+consultar assunto "ANANÁS" → remissiva → Abacaxi [voc-a] id=2
+consultar assunto "Covid-19" → preferido → Covid-19 [voc-a] id=1
+consultar assunto "COVID19" → remissiva → Covid-19 [voc-a] id=1
+consultar assunto "Revogação total" → remissiva → Revogação [voc-a] id=7
+consultar assunto "Xyzzy" → ausente
+consultar lugar "ABADIA DE GOIÁS (GO)" → preferido → ABADIA DE GOIÁS (GO) [voc-b] id=20
+consultar lugar "Abadia de Goiás (GO)" → grafia → ABADIA DE GOIÁS (GO) [voc-b] id=20
+consultar lugar "Rio de Janeiro" → remissiva → RIO DE JANEIRO (RJ) [voc-b] id=21
+buscar "anan": Abacaxi ⟵ Ananás [voc-a] | Banana [voc-a]
+buscar "abac": Abacaxi [voc-a] | ABACAXI [voc-b]
+buscar "covid": Covid-19 [voc-a] | COVID-19 [voc-b]
+buscar "goias": GOIÁS (ESTADO) [voc-b] | ABADIA DE GOIÁS (GO) [voc-b]
+buscar "revoga": Revogação [voc-a]
+busca "direito" (60): 5 resultado(s)
+Covid-19: { id: '1', uf: 2, bt: [ 'Pandemia' ], rt: 1 }
+B: ANATOMIA ARTÍSTICA bt: [ 'ANATOMIA' ]

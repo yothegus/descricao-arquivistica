@@ -1,0 +1,16 @@
+áreas: 1 Área de identificação | 2 Área de contextualização | 4 Área de condições de acesso e uso | 7 Área de controle da descrição | 8 Área de pontos de acesso e indexação de assuntos | Outros campos
+campos: 29 | obrigatórios: 1.4 Nível de descrição, 1.1 Código de referência, 1.2 Título, 1.3 Data(s) de produção, 1.5 Dimensão e suporte, 2.1 Nome(s) do(s) produtor(es)
+outros campos: Objetos digitais (endereços), Funções relacionadas (ISDF)
+nível superior (lista aninhada no YAML): Secao | assuntos: Curso de graduação
+erros: use o formato número. | use o formato HH:MM:SS.
+salvar com erro: bloqueado | Corrija antes de salvar:
+sugestões para produtores: TV Tupi.md
+produtores depois: TV Tupi
+nível superior com valor: campo de busca oculto (vínculo único preenchido)
+candidatos a nível superior de uma série: Secao.md, Fundo.md
+gêneros: filmográfico | objetos: Fita 12.mp4 | title: file:///C:/Acervo/Fita%2012.mp4
+gravado: {"titulo":"Série alterada","quantidade":2.5,"duracao":"01:30:00","produtores":["[[TV Tupi]]"],"parent_id":[["Secao"]],"generos":["filmográfico"],"objetos":["C:\\Acervo\\Fita 12.mp4"]}
+não mexeu em: reference_code="BR X 1.1" pa_assuntos=["Curso de graduação"] level="serie" | aviso: 6 campos salvos. | aberto? false
+ao fechar com alteração: Alterações não salvas
+botões no cabeçalho: Abrir formulário dos campos | nenhum | comando: Abrir formulário dos campos
+após descarregar: 0 botão

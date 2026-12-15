@@ -1,0 +1,47 @@
+lerDuracao: "01:32:10"→5530  "1:32:10"→5530  "120:00:00"→432000  "32:10"→null  "34:60:00"→null  5530→5530  12.5→null  ""→null
+lerQuantidade: "2,5"→2.5  "2.5"→2.5  3→3  0→null  "-1"→null  "abc"→null  "1.300"→1.3
+formatarDuracao(123610): 34:20:10
+
+[Hebe] própria: —
+  inferiores: Filmográficos 2 fitas videomagnéticas (VHS), 1 disco óptico de vídeo (DVD-Vídeo); duração total 02:30:10
+  efetiva: Filmográficos 2 fitas videomagnéticas (VHS), 1 disco óptico de vídeo (DVD-Vídeo); duração total 02:30:10  Duração informada em 2 de 3 unidades audiovisuais.
+
+[Silvio] própria: Filmográficos 10 fitas videomagnéticas (VHS); duração total 20:00:00
+  inferiores: Filmográficos 12 fitas videomagnéticas (VHS); duração total 24:00:00
+  efetiva: Filmográficos 10 fitas videomagnéticas (VHS); duração total 20:00:00  
+
+[Tupi] própria: —
+  inferiores: Filmográficos 12 fitas videomagnéticas (VHS), 1 disco óptico de vídeo (DVD-Vídeo); duração total 22:30:10
+  efetiva: Filmográficos 12 fitas videomagnéticas (VHS), 1 disco óptico de vídeo (DVD-Vídeo); duração total 22:30:10  Duração informada em 3 de 4 unidades audiovisuais.
+
+[Colecao] própria: —
+  inferiores: Filmográficos 12 fitas videomagnéticas (VHS), 1 disco óptico de vídeo (DVD-Vídeo); duração total 22:30:10
+  efetiva: Filmográficos 12 fitas videomagnéticas (VHS), 1 disco óptico de vídeo (DVD-Vídeo); duração total 22:30:10  Duração informada em 3 de 4 unidades audiovisuais.
+
+Validação (mensagens de 1.5):
+  [Hebe 4] erro: Obrigatório não preenchido: 1.5 Dimensão e suporte (NOBRADE 1.5).
+  [Erros] erro: Obrigatório não preenchido: 1.5 Dimensão e suporte (NOBRADE 1.5).
+  [Erros] aviso: 1.5 Quantidade: "dois" não é um número maior que zero.
+  [Erros] aviso: 1.5 Duração (HH:MM:SS): "1h30" fora do formato HH:MM:SS, ex.: 01:32:10.
+  [Erros] aviso: 1.5 Quantidade sem Unidade de medida: a medida não entra nas somas.
+  [Erros] aviso: 1.5 Formato sem Unidade de medida.
+  [Hebe 3] aviso: 1.5 Espécie "disco óptico de vídeo" é do gênero filmográfico, ausente em Gêneros documentais.
+  [Silvio] aviso: 1.5 Quantidade declarada (10 fitas videomagnéticas (VHS)) menor que a soma dos níveis inferiores (12 fitas videomagnéticas (VHS)).
+  [Silvio] aviso: 1.5 Duração declarada (20:00:00) menor que a soma dos níveis inferiores (24:00:00).
+
+EAD Colecao:
+			<physdesc>
+				<extent unit="fitas videomagnéticas (VHS)">12</extent>
+				<extent unit="discos ópticos de vídeo (DVD-Vídeo)">1</extent>
+				<extent unit="duração (hh:mm:ss)">22:30:10</extent>
+				<genreform>filmográfico</genreform>
+					<physdesc>
+						<extent unit="fitas videomagnéticas (VHS)">12</extent>
+						<extent unit="discos ópticos de vídeo (DVD-Vídeo)">1</extent>
+
+EAD Hebe:
+			<physdesc>
+				<extent unit="fitas videomagnéticas (VHS)">2</extent>
+				<extent unit="discos ópticos de vídeo (DVD-Vídeo)">1</extent>
+				<extent unit="duração (hh:mm:ss)">02:30:10</extent>
+				<genreform>filmográfico</genreform>

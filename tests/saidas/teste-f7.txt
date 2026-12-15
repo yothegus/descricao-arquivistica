@@ -1,0 +1,27 @@
+
+== sem vocabulários
+  [Serie duplicada] erro: 1.1 Código de referência "br  rjan fa.1" repetido em: Serie certa (NOBRADE 1.1: identifica um único registro).
+  [Ent 2] erro: 4.1 Identificador do registro de autoridade "BR RJAN E1" repetido em: Ent 1 (ISAAR(CPF) 5.4.1: identifica um único registro).
+  [Ent 1] erro: 4.1 Identificador do registro de autoridade "BR RJAN E1" repetido em: Ent 2 (ISAAR(CPF) 5.4.1: identifica um único registro).
+  [Serie certa] erro: 1.1 Código de referência "BR RJAN FA.1" repetido em: Serie duplicada (NOBRADE 1.1: identifica um único registro).
+  [Serie errada] aviso: 1.1 Código de referência "BR RJAN XX.2" não começa pelo código do nível superior "BR RJAN FA".
+ouvinte avisado: 1
+
+== com vocabulários
+  [Serie duplicada] erro: 1.1 Código de referência "br  rjan fa.1" repetido em: Serie certa (NOBRADE 1.1: identifica um único registro).
+  [Ent 2] erro: 4.1 Identificador do registro de autoridade "BR RJAN E1" repetido em: Ent 1 (ISAAR(CPF) 5.4.1: identifica um único registro).
+  [Ent 1] erro: 4.1 Identificador do registro de autoridade "BR RJAN E1" repetido em: Ent 2 (ISAAR(CPF) 5.4.1: identifica um único registro).
+  [Serie certa] erro: 1.1 Código de referência "BR RJAN FA.1" repetido em: Serie duplicada (NOBRADE 1.1: identifica um único registro).
+  [Fundo A] aviso: 8.1 Ponto de acesso: assunto tópico: "Ananás" é remissiva em Vocabulário A (teste); use "Abacaxi".
+  [Fundo A] aviso: 8.1 Ponto de acesso: assunto tópico: "abacaxi" difere da forma registrada em Vocabulário A (teste): "Abacaxi".
+  [Fundo A] aviso: 8.1 Ponto de acesso: assunto tópico: "Xyzzy" não consta de Vocabulário A (teste), Vocabulário B (teste).
+  [Fundo A] aviso: 8.1 Ponto de acesso: área geográfica: "Rio de Janeiro" é remissiva em Vocabulário B (teste); use "RIO DE JANEIRO (RJ)".
+  [Serie errada] aviso: 1.1 Código de referência "BR RJAN XX.2" não começa pelo código do nível superior "BR RJAN FA".
+
+			<subject source="voc-a" authfilenumber="2">Abacaxi</subject>
+			<subject>Ananás</subject>
+			<subject>abacaxi</subject>
+			<subject>Xyzzy</subject>
+			<subject>Nota qualquer</subject>
+			<geogname source="voc-b" authfilenumber="20">ABADIA DE GOIÁS (GO)</geogname>
+			<geogname>Rio de Janeiro</geogname>

@@ -1,0 +1,39 @@
+21 comandos:
+ nova-descricao-acervo = Nova descrição: Acervo da entidade custodiadora (nível 0)
+ nova-descricao-acervo-subunidade = Nova descrição: Acervo da subunidade custodiadora (nível 0,5)
+ nova-descricao-fundo = Nova descrição: Fundo (nível 1)
+ nova-descricao-colecao = Nova descrição: Coleção (nível 1)
+ nova-descricao-secao = Nova descrição: Seção (nível 2)
+ nova-descricao-subsecao = Nova descrição: Subseção (nível 2,5)
+ nova-descricao-serie = Nova descrição: Série (nível 3)
+ nova-descricao-subserie = Nova descrição: Subsérie (nível 3,5)
+ nova-descricao-dossie = Nova descrição: Dossiê (nível 4)
+ nova-descricao-processo = Nova descrição: Processo (nível 4)
+ nova-descricao-item = Nova descrição: Item documental (nível 5)
+ novo-registro-autoridade-entidade-coletiva = Novo registro de autoridade (ISAAR): Entidade coletiva
+ novo-registro-autoridade-pessoa = Novo registro de autoridade (ISAAR): Pessoa
+ novo-registro-autoridade-familia = Novo registro de autoridade (ISAAR): Família
+ nova-instituicao = Nova instituição com acervo arquivístico (ISDIAH)
+ nova-funcao-funcao = Nova descrição de função (ISDF): Função
+ nova-funcao-subfuncao = Nova descrição de função (ISDF): Subfunção
+ nova-funcao-procedimento-operacional = Nova descrição de função (ISDF): Procedimento operacional
+ nova-funcao-atividade = Nova descrição de função (ISDF): Atividade
+ nova-funcao-tarefa = Nova descrição de função (ISDF): Tarefa
+ nova-funcao-transacao = Nova descrição de função (ISDF): Transação
+[Fundo sem título.md] level: fundo | parent_id: "" | reference_code: "BR " | data_descricao: 2026-12-15
+[Série sem título.md] level: serie | parent_id: "[[Fundo sem título]]" | reference_code: "BR RJAN FP" | data_descricao: 2026-12-15
+[Família sem título.md] tipo_entidade: "família" | rel_superior: [] | data_descricao: 2026-12-15 | status_registro: preliminar
+[Entidade coletiva sem título.md] tipo_entidade: "entidade coletiva" | rel_superior: [] | data_descricao: 2026-12-15 | status_registro: preliminar
+[Instituição sem título.md] identificador: "BR " | data_descricao: 2026-12-15 | status_registro: preliminar
+[Função sem título.md] tipo_funcao: "função" | rel_superior: [] | data_descricao: 2026-12-15 | status_registro: preliminar
+[Atividade sem título.md] tipo_funcao: "atividade" | rel_superior: ["[[Função sem título]]"] | data_descricao: 2026-12-15 | status_registro: preliminar
+[Função sem título 2.md] tipo_funcao: "função" | rel_superior: [] | data_descricao: 2026-12-15 | status_registro: preliminar
+avisos:
+ Nota criada (Fundo), sem nível superior.
+ Nota criada (Série), vinculada a Fundo sem título.
+ Registro de autoridade criado (família).
+ Registro de autoridade criado (entidade coletiva).
+ Descrição de instituição criada.
+ Descrição criada (função).
+ Descrição criada (atividade), subordinada a Função sem título.
+ Descrição criada (função).

@@ -1,0 +1,14 @@
+ok notas do exemplo em dia com scripts/gerar-exemplo.ts
+notas: 20 | tipos: {"entidade":4,"descricao":12,"funcao":1,"instituicao":2,"(sem tipo)":1}
+pendências:
+  nenhuma
+ok exemplo sem erros de validação
+1.5 de BR EXEMPLO CAE Coleção audiovisual de exemplo: Eletrônicos 1 arquivo digital (MP4: H.264/AVC, AAC); Filmográficos 1 fita videomagnética (VHS), 1 fita videomagnética (U-matic); duração total 03:15:40
+1.5 de BR RJANRIO FP Fundo Floriano Peixoto: Iconográficos 12 fotografias; Textuais 2 itens
+ok coleção soma 3 unidades e 03:15:40
+EAD BR EXEMPLO CAE Coleção audiovisual de exemplo: 5 notas
+EAD BR RJANRIO FP Fundo Floriano Peixoto: 7 notas
+Bases/Acervo audiovisual.base: visões "Durações" (9 colunas); fórmulas segundos, horas
+Bases/Descrições.base: visões "Por nível" (6 colunas)
+Bases/Registros de autoridade.base: visões "Por tipo" (5 colunas)
+FALHAS: 0

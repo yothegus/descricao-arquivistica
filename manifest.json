@@ -1,0 +1,10 @@
+{
+	"id": "descricao-arquivistica",
+	"name": "Descricao Arquivistica",
+	"version": "1.0.0",
+	"minAppVersion": "1.7.2",
+	"description": "Descreva acervos em vários níveis conforme NOBRADE, ISAAR(CPF), ISDIAH e ISDF, com árvore de arranjo, validação, vocabulários controlados e importação e exportação em EAD 2002 e EAC-CPF.",
+	"author": "Gustavo Menon Miranda",
+	"authorUrl": "https://github.com/yothegus",
+	"isDesktopOnly": false
+}

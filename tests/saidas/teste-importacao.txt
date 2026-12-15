@@ -1,0 +1,164 @@
+---
+a: 1
+---
+```objetos-digitais
+```
+
+# 2 Área de contextualização
+
+## 2.2 História administrativa/Biografia
+
+Bio
+
+# 3 Área de conteúdo e estrutura
+
+## 3.1 Âmbito e conteúdo
+
+Conteúdo
+
+# 7 Área de controle da descrição
+
+## 7.1 Nota do arquivista
+
+Nota
+
+ok montarCorpo: ordem e áreas
+ok aplicarFrontmatter: substitui, acrescenta e remove
+  erro: quebrado.xml: XML malformado. 1:15: unclosed tag: archdesc
+  erro: entidade.xml: o XML declara entidades no DTD interno (<!ENTITY>); remova a declaração e tente de novo.
+  erro: outro.xml: o elemento raiz <mods> não é <ead> (EAD 2002) nem <eac-cpf> (EAC-CPF).
+  erro: ead3.xml: EAD3 não é aceito; exporte em EAD 2002.
+  erro: sem-nivel.csv: falta a coluna do nível de descrição [level]. Use o modelo gerado pelo plugin.
+ok erros de leitura são ErroLeitura com mensagem
+lote eac-Peixoto.xml: EAC-CPF 2010, 0 descrições, 1 entidades; avisos: Peixoto, Floriano Vieira, 1839-1895: 1 relação(ões) com descrições não importada(s); as descrições se ligam ao registro pelo produtor.
+lote eac-Deodoro.xml: EAC-CPF 2010, 0 descrições, 1 entidades; avisos: Fonseca, Manuel Deodoro da, 1827-1892: 2 relação(ões) com descrições não importada(s); as descrições se ligam ao registro pelo produtor.
+lote eac-Exercito.xml: EAC-CPF 2010, 0 descrições, 1 entidades; avisos: —
+lote eac-Familia.xml: EAC-CPF 2010, 0 descrições, 1 entidades; avisos: —
+lote ead-acervo-completo.xml: EAD 2002, 9 descrições, 0 entidades; avisos: —
+criadas: Importações/teste/BR RJANRIO Acervo do Arquivo Nacional.md, Importações/teste/BR RJANRIO CY Coleção Y.md, Importações/teste/BR RJANRIO FP Floriano Peixoto.md, Importações/teste/BR RJANRIO FP.1 Presidência.md, Importações/teste/BR RJANRIO FP.1.1 Gabinete.md, Importações/teste/BR RJANRIO FP.1.1.1 Correspondência.md, Importações/teste/BR RJANRIO FP.1.1.1.1 Telegramas.md, Importações/teste/BR RJANRIO FP.1.1.1.2 Processo.md, Importações/teste/BR RJANRIO FP.1.1.1.1.1 Telegrama a Deodoro.md
+entidades: Peixoto, Floriano Vieira, 1839-1895, Fonseca, Manuel Deodoro da, 1827-1892, Brasil. Exército, Família Peixoto | mínimos: Rui Barbosa | instituições: Arquivo Nacional (Brasil), Instituição Z, Biblioteca Avulsa
+puladas: — | avisos: eac-Peixoto.xml: Peixoto, Floriano Vieira, 1839-1895: 1 relação(ões) com descrições não importada(s); as descrições se ligam ao registro pelo produtor. | eac-Deodoro.xml: Fonseca, Manuel Deodoro da, 1827-1892: 2 relação(ões) com descrições não importada(s); as descrições se ligam ao registro pelo produtor.
+ok 9 descrições, 4 registros importados
+ok instituições criadas (custodiadora e responsável)
+fundo: {"tipo_registro":"descricao","level":"fundo","parent_id":"[[BR RJANRIO Acervo do Arquivo Nacional]]","reference_code":"BR RJANRIO FP","titulo":"Floriano Peixoto","datas":"1857-1895","data_inicial":"1857","data_final":"1895","data_acumulacao":"1895-1930","data_assunto":"","generos_documentais":["textual","iconográfico"],"dimensao_quantidade":null,"dimensao_unidade":"","suportes":["papel"],"dimensao_formato":"","dimensao_codec":[],"dimensao_duracao":"","dimensao_suporte":"2,5 m de documentos textuais","entidade_custodiadora":"","produtores":["[[Peixoto, Floriano Vieira, 1839-1895]]"],"condicoes_acesso":"Sem restrições.\nConsulta em sala & mediante \"cadastro\".","idiomas":["por","fre"],"escritas":["Latn"],"objetos_digitais":[],"funcoes":["Governar a República"],"pa_assuntos":["Revolta da Armada"],"pa_lugares":["Rio de Janeiro (RJ)"],"pa_nomes":["[[Fonseca, Manuel Deodoro da, 1827-1892]]","[[Rui Barbosa]]"],"pa_eventos":["Proclamação da República"],"pa_periodos":["1889-1894"],"data_descricao":"2025-03-01","data_revisao":"2026-11-30"}
+ok fundo: nível, pai, datas
+ok fundo: produtor ligado ao registro importado
+ok fundo: pontos de acesso
+ok fundo: pa_nomes ligados (registro e mínimo) — ["[[Fonseca, Manuel Deodoro da, 1827-1892]]","[[Rui Barbosa]]"]
+ok fundo: 1.5 e 4.3
+ok fundo: condições de acesso com quebra — "Sem restrições.\nConsulta em sala & mediante \"cadastro\"."
+ok fundo: datas da descrição
+ok fundo: função sem nota ISDF fica como texto
+ok fundo: seções 2.2 (ênfase e link), 2.4, 3.1 (lista), 4.3, 6.1, 7.2
+item: {"tipo_registro":"descricao","level":"item","parent_id":"[[BR RJANRIO FP.1.1.1.1 Telegramas]]","reference_code":"BR RJANRIO FP.1.1.1.1.1","titulo":"Telegrama a Deodoro","indicacao_responsabilidade":[],"datas":"1892-03-01","data_inicial":"1892-03-01","data_final":"","data_acumulacao":"","data_assunto":"","data_topica":"","generos_documentais":[],"dimensao_quantidade":null,"dimensao_unidade":"","suportes":[],"dimensao_formato":"","dimensao_codec":[],"dimensao_duracao":"","dimensao_suporte":"1 folha","produtores":[],"condicoes_acesso":"","idiomas":[],"escritas":[],"objetos_digitais":["https://exemplo.org/acervo/telegrama-1892.pdf","[Digitalização (TIFF)](file:///C:/Acervo%20Digital/FP/telegrama%201892.tif)","file://servidor/acervo/tel.jpg","file:///C:/Acervo/x.pdf","file:///C:/Acervo/com%20espa%C3%A7o.pdf"],"funcoes":[],"pa_assuntos":[],"pa_lugares":[],"pa_nomes":[],"pa_eventos":[],"pa_periodos":[],"data_descricao":null,"data_revisao":null}
+ok item: objetos digitais
+ok dossiê: data tópica e responsabilidade
+ok coleção: colecionador e custodiadora
+peixoto: {"tipo_registro":"entidade","tipo_entidade":"pessoa","forma_autorizada":"Peixoto, Floriano Vieira, 1839-1895","formas_paralelas":["Floriano Peixoto"],"formas_outras_regras":["PEIXOTO, Floriano"],"outras_formas":["Marechal de Ferro"],"identificadores_entidade":[],"datas_existencia":"30 abr. 1839 - 29 jun. 1895","data_inicial":"1839-04-30","data_final":"1895-06-29","locais":["Maceió (AL)","Rio de Janeiro (RJ)"],"status_legal":"","funcoes":["Governar a República"],"rel_superior":[],"rel_subordinado":[],"rel_predecessor":["[[Fonseca, Manuel Deodoro da, 1827-1892]]"],"rel_sucessor":[],"rel_familial":["[[Família Peixoto]]"],"rel_associativo":["[[Brasil. Exército]]"],"identificador_registro":"BR RJANRIO E-0001","instituicao_responsavel":"[[Arquivo Nacional (Brasil)]]","status_registro":"final","nivel_detalhamento":"parcial","data_descricao":"2025-03-01","data_revisao":null,"idiomas_registro":["por"],"escritas_registro":["Latn"]}
+ok EAC: nomes, datas, locais, status
+ok EAC: relações ligadas — ["[[Fonseca, Manuel Deodoro da, 1827-1892]]"] ["[[Brasil. Exército]]"]
+ok EAC: seções 2.2, 2.5, 2.7, 3.3, 4.8
+ok EAC: obsoleta e responsável
+ok registro mínimo: sem tipo, nível mínimo
+# Relatório da importação
+
+- Data: 2026-12-15
+- Arquivo: eac-Peixoto.xml (EAC-CPF 2010): 0 descrição(ões), 1 registro(s) de autoridade
+- Arquivo: eac-Deodoro.xml (EAC-CPF 2010): 0 descrição(ões), 1 registro(s) de autoridade
+- Arquivo: eac-Exercito.xml (EAC-CPF 2010): 0 descrição(ões), 1 registro(s) de autoridade
+- Arquivo: eac-Familia.xml (EAC-CPF 2010): 0 descrição(ões), 1 registro(s) de autoridade
+- Arquivo: ead-acervo-completo.xml (EAD 2002): 9 descrição(ões), 0 registro(s) de autoridade
+- Pasta: Importações/teste
+
+## Descrições criadas (9)
+
+- [[BR RJANRIO Acervo do Arquivo Nacional]]
+- [[BR RJANRIO CY Coleção Y]]
+- [[BR RJANRIO FP Floriano Peixoto]]
+- [[BR RJANRIO FP.1 Presidência]]
+- [[BR RJANRIO FP.1.1 Gabinete]]
+- [[BR RJANRIO FP.1.1.1 Correspondência]]
+- [[BR RJANRIO FP.1.1.1.1 Telegramas]]
+- [[BR RJANRIO FP.1.1.1.2 Processo]]
+- [[BR RJANRIO FP.1.1.1.1.1 Telegrama a Deodoro]]
+
+## Registros de autoridade importados (4)
+
+- [[Peixoto, Floriano Vieira, 1839-1895]]
+- [[Fonseca, Manuel Deodoro da, 1827-1892]]
+- [[Brasil. Exército]]
+- [[Família Peixoto]]
+
+## Registros mínimos criados a partir de nomes citados (completar) (1)
+
+- [[Rui Barbosa]]
+
+## Instituições criadas (completar) (3)
+
+- [[Arquivo Nacional (Brasil)]]
+- [[Instituição Z]]
+- [[Biblioteca Avulsa]]
+
+## Avisos (2)
+
+- eac-Peixoto.xml: Peixoto, Floriano Vieira, 1839-1895: 1 relação(ões) com descrições não importada(s); as descrições se ligam ao registro pelo produtor.
+- eac-Deodoro.xml: Fonseca, Manuel Deodoro da, 1827-1892: 2 relação(ões) com descrições não importada(s); as descrições se ligam ao registro pelo produtor.
+
+Confira as pendências no painel de pendências do plugin.
+
+ok relatório
+só na ida: [
+  '<persname>Fonseca, Manuel Deodoro da, 1827-1892</persname>',
+  '<persname>Fonseca, Manuel Deodoro da, 1827-1892</persname>',
+  '<function authfilenumber="FN-1">Governar a República</function>'
+]
+só na volta: [
+  '<persname authfilenumber="Deodoro">Fonseca, Manuel Deodoro da, 1827-1892</persname>',
+  '<persname authfilenumber="Deodoro">Fonseca, Manuel Deodoro da, 1827-1892</persname>',
+  '<function>Governar a República</function>'
+]
+ok ida e volta: EAD igual fora creation, processinfo e as duas diferenças esperadas
+ok ida e volta: processinfo só ganha a nota da importação — 608 × 608
+2ª importação — criadas: 0 entidades: 0 puladas: 13 mínimos: 0
+ok reimportação pula tudo
+  c1 colecao pai=— {"reference_code":"BR GMM AV","titulo":"Coleção audiovisual","datas":"1970-1999","data_inicial":"1970","data_final":"1999","pa_assuntos":["Televisão"],"dimensao_suporte":"42 fitas"} nomes=[{"nome":"Miranda, Gustavo Menon","tipo":"","identificador":""}]
+  c2 secao pai=c1 {"reference_code":"BR GMM AV.TUP","titulo":"TV Tupi"} nomes=[]
+  c3 serie pai=c2 {"reference_code":"BR GMM AV.TUP.HEB","titulo":"Hebe"} nomes=[]
+  c4 dossie pai=c3 {"reference_code":"BR GMM AV.TUP.HEB.19790312","titulo":"Edição de 12 mar. 1979","generos_documentais":["filmográfico"],"objetos_digitais":["[Cópia de acesso](file:///D:/Acervo/Hebe%201979-03-12.mp4)"],"dimensao_quantidade":1,"dimensao_unidade":"fita videomagnética","dimensao_formato":"VHS","dimensao_duracao":"01:32:10"} nomes=[]
+  c5 item pai=c4 {"reference_code":"BR GMM AV.TUP.HEB.19790312.1","titulo":"Bloco 1"} nomes=[]
+avisos AtoM: [
+  '<archdesc> "Coleção audiovisual": 1 ponto(s) de acesso <genreform> sem campo correspondente no plugin; não importado(s).',
+  '<archdesc> "Coleção audiovisual": 1 ponto(s) de acesso <occupation> sem campo correspondente no plugin; não importado(s).',
+  '<c02> "Hebe": nível "class" não reconhecido; importado como serie.'
+]
+ok AtoM: códigos compostos — BR GMM AV | BR GMM AV.TUP | BR GMM AV.TUP.HEB | BR GMM AV.TUP.HEB.19790312 | BR GMM AV.TUP.HEB.19790312.1
+ok AtoM: níveis (otherlevel por nome; class vira série)
+ok AtoM: medida da folha e dao com xlink — {"reference_code":"BR GMM AV.TUP.HEB.19790312","titulo":"Edição de 12 mar. 1979","generos_documentais":["filmográfico"],"objetos_digitais":["[Cópia de acesso](file:///D:/Acervo/Hebe%201979-03-12.mp4)"],"dimensao_quantidade":1,"dimensao_unidade":"fita videomagnética","dimensao_formato":"VHS","dimensao_duracao":"01:32:10"}
+ok AtoM: physdesc livre, título escapado, avisos de pontos de acesso
+ok modelo: BOM, ponto e vírgula e todas as colunas reconhecidas
+planilha: l2:dossie:l3 l3:serie:l4 l4:secao:BR GMM AV l6:dossie:BR GMM NAO.EXISTE | avisos: [
+  'linha 5: nível "nível 9" não reconhecido; linha ignorada.',
+  'linha 6: Quantidade "dois" não é número.'
+]
+planilha — criadas: BR GMM AV.TUP.HEB.ZZ Pai ausente, BR GMM AV.TUP.HEB.19790319 Edição de 19 mar. 1979 | puladas: Seção BR GMM AV.TUP (código de referência já existe no cofre); Série BR GMM AV.TUP.HEB (código de referência já existe no cofre) | mínimos: TV Tupi, Rede Tupi de Televisão | avisos: [
+  'planilha.csv: linha 5: nível "nível 9" não reconhecido; linha ignorada.',
+  'planilha.csv: linha 6: Quantidade "dois" não é número.',
+  'planilha.csv: linha 6: nível superior "BR GMM NAO.EXISTE" não encontrado; descrição importada sem vínculo.'
+]
+edição 19: {"tipo_registro":"descricao","level":"dossie","parent_id":"[[BR GMM AV.TUP.HEB Hebe]]","reference_code":"BR GMM AV.TUP.HEB.19790319","titulo":"Edição de 19 mar. 1979","indicacao_responsabilidade":[],"datas":"1979","data_inicial":"1979-03-19","data_final":"","data_acumulacao":"","data_assunto":"","data_topica":"","generos_documentais":["filmográfico"],"dimensao_quantidade":1,"dimensao_unidade":"fita videomagnética","suportes":[],"dimensao_formato":"VHS","dimensao_codec":[],"dimensao_duracao":"00:58:00","dimensao_suporte":"","produtores":["[[TV Tupi]]","[[Rede Tupi de Televisão]]"],"condicoes_acesso":"","idiomas":[],"escritas":[],"objetos_digitais":[],"funcoes":[],"pa_assuntos":[],"pa_lugares":[],"pa_nomes":[],"pa_eventos":[],"pa_periodos":[],"data_descricao":null,"data_revisao":null}
+ok planilha: pai pulado aponta para a nota existente
+ok planilha: data dd/mm/aaaa, unidade e gênero canônicos, duração normalizada
+ok planilha: produtores viram registros mínimos
+ok planilha: célula com parágrafos e aspas
+ok planilha: nível inválido, pai ausente e número inválido avisados
+erros de validação no cofre importado (fora campos obrigatórios vazios, que já faltavam na origem): []
+ok cofre importado sem erros de estrutura (links, valores, níveis)
+resumo: [
+  '|eac-Peixoto.xml (EAC-CPF 2010): 0 descrição(ões), 1 registro(s) de autoridade, 1 aviso(s)',
+  '|planilha.csv (CSV): 4 descrição(ões), 0 registro(s) de autoridade, 2 aviso(s)',
+  'anb-importacao-erro|ruim.xml: XML malformado. 1:9: document must contain a root element.'
+]
+ok janela: resumo com erro marcado e pasta sugerida
+aviso: Importação concluída: 4 descrição(ões), 7 registro(s) de autoridade, 1 instituição(ões), 0 pulado(s). | aberto: Importações/eac-Peixoto 2026-12-15/Relatório da importação.md
+ok janela: importa e abre o relatório
+FALHAS: 0

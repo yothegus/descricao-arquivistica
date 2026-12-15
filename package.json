@@ -1,0 +1,43 @@
+{
+	"name": "descricao-arquivistica",
+	"version": "1.0.0",
+	"description": "Plugin do Obsidian para descrição arquivística multinível (NOBRADE, ISAAR(CPF), ISDIAH, ISDF), com importação e exportação EAD 2002 e EAC-CPF.",
+	"main": "main.js",
+	"type": "module",
+	"private": true,
+	"license": "MIT",
+	"author": "Gustavo Menon Miranda",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/yothegus/descricao-arquivistica.git"
+	},
+	"homepage": "https://github.com/yothegus/descricao-arquivistica#readme",
+	"bugs": {
+		"url": "https://github.com/yothegus/descricao-arquivistica/issues"
+	},
+	"scripts": {
+		"dev": "node esbuild.config.mjs",
+		"build": "tsc --noEmit && node esbuild.config.mjs production",
+		"lint": "eslint . --max-warnings 0",
+		"test": "node tests/executar.mjs",
+		"test:atualizar": "node tests/executar.mjs --atualizar",
+		"docs": "node scripts/gerar-docs.mjs",
+		"exemplo": "node scripts/instalar-exemplo.mjs",
+		"exemplo:gerar": "node scripts/gerar-exemplo.mjs",
+		"verificar": "npm run lint && npm test && npm run build",
+		"version": "node scripts/versao.mjs && git add manifest.json versions.json"
+	},
+	"devDependencies": {
+		"esbuild": "0.25.5",
+		"eslint": "9.39.5",
+		"eslint-plugin-obsidianmd": "0.6.0",
+		"jsdom": "24.1.3",
+		"obsidian": "1.14.4",
+		"typescript": "5.9.3",
+		"typescript-eslint": "8.74.0",
+		"yaml": "2.8.1"
+	},
+	"engines": {
+		"node": ">=20"
+	}
+}

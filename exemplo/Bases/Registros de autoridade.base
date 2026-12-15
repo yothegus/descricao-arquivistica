@@ -1,0 +1,29 @@
+# Registros de autoridade (ISAAR(CPF)), agrupados por tipo de entidade.
+filters:
+  and:
+    - tipo_registro == "entidade"
+properties:
+  note.forma_autorizada:
+    displayName: Forma autorizada
+  note.tipo_entidade:
+    displayName: Tipo de entidade
+  note.datas_existencia:
+    displayName: Datas de existência
+  note.identificador_registro:
+    displayName: Identificador
+  note.status_registro:
+    displayName: Status
+  note.nivel_detalhamento:
+    displayName: Nível de detalhamento
+views:
+  - type: table
+    name: Por tipo
+    groupBy:
+      property: note.tipo_entidade
+      direction: ASC
+    order:
+      - note.forma_autorizada
+      - note.datas_existencia
+      - note.identificador_registro
+      - note.status_registro
+      - note.nivel_detalhamento

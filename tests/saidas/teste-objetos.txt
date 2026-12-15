@@ -1,0 +1,11 @@
+"https://sian.an.gov.br/doc/123.pdf" → {"uri":"https://sian.an.gov.br/doc/123.pdf","rotulo":"123.pdf"}
+"http://exemplo.org/a" → {"uri":"http://exemplo.org/a","rotulo":"a"}
+"file:///C:/Acervo/Of%C3%ADcio%2012.pdf" → {"uri":"file:///C:/Acervo/Of%C3%ADcio%2012.pdf","rotulo":"Ofício 12.pdf"}
+"file:///C:/Acervo/Ofício 12.pdf" → {"uri":"file:///C:/Acervo/Of%C3%ADcio%2012.pdf","rotulo":"Ofício 12.pdf"}
+"[Ofício 12](https://exemplo.org/oficio12.pdf)" → {"uri":"https://exemplo.org/oficio12.pdf","rotulo":"Ofício 12"}
+"[Ofício 12](<file:///C:/Acervo/Ofício 12.pdf>)" → {"uri":"file:///C:/Acervo/Of%C3%ADcio%2012.pdf","rotulo":"Ofício 12"}
+"[sem esquema](exemplo.org/x)" → null
+"C:\\Acervo\\x.pdf" → {"uri":"file:///C:/Acervo/x.pdf","rotulo":"x.pdf"}
+"ftp://exemplo.org/x" → null
+"https://" → null
+"file://servidor/x" → {"uri":"file://servidor/x","rotulo":"x"}

@@ -1,0 +1,17 @@
+midiaDe: video, video, , audio, imagem
+prévia: [{"src":"https://x.org/a.mp4","local":false},{"src":"app://abc123/C:/Acervo/b%20c.mkv","local":true},{"src":"app://abc123/home/u/s.flac","local":true},null]
+prévia no celular (arquivo local): null
+bloco:
+  • hebe-1979.mp4 → https://acervo.exemplo.org/hebe-1979.mp4 | botão "Mostrar prévia" | Carrega o arquivo a partir do endereço da web.
+  • Fita 12 (cópia) → file:///C:/Acervo/Fita%2012.mkv | <video src=app://abc123/C:/Acervo/Fita%2012.mkv>
+  • ficha → https://acervo.exemplo.org/ficha
+  • a.mp4 → file://servidor/acervo/a.mp4 | Prévia indisponível aqui: pasta de rede, ou arquivo do computador aberto no celular.
+  • x.mp4 → file:///C:/Acervo/x.mp4 | <video src=app://abc123/C:/Acervo/x.mp4>
+após clicar 'Mostrar prévia': https://acervo.exemplo.org/hebe-1979.mp4 | controls: true | preload: metadata
+após erro de codec: Prévia indisponível: o arquivo não foi encontrado (disco externo desconectado, pasta renomeada ou outro computador) ou o formato não tem suporte neste aparelho. O link continua na descrição.
+mudança em outro campo redesenha? não
+campo vazio: Objetos digitais: nenhum endereço preenchido. | componentes descarregados: 1
+comando: Inserir bloco de objetos digitais na nota | disponível: true
+--- ⏎ ```objetos-digitais ⏎ ``` ⏎  ⏎ # 1 Área de identificação
+segunda vez: A nota já tem o bloco de objetos digitais.
+em registro de autoridade: false

@@ -1,0 +1,4 @@
+# Quebras de linha LF em todos os textos: as saídas de referência dos testes são comparadas byte a byte.
+* text=auto eol=lf
+*.png binary
+*.jpg binary

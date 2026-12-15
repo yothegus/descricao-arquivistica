@@ -1,0 +1,52 @@
+# Verificação a cada push e pull request: lint, testes e build.
+name: Verificação
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
+  # Valida os XML gerados pelos testes contra a DTD da EAD 2002 e o esquema EAC-CPF 2010.
+  # Depende de servidores externos; uma falha de download não bloqueia a verificação.
+  validar-xml:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: npm ci
+      - name: Gerar os XML dos testes
+        run: SAIDA_TESTES="$RUNNER_TEMP/xml" npm test
+      - name: Baixar a DTD e o esquema
+        run: |
+          mkdir -p "$RUNNER_TEMP/esquemas"
+          cd "$RUNNER_TEMP/esquemas"
+          curl -fsSL -o ead.dtd https://raw.githubusercontent.com/artefactual/atom/qa/2.x/ead.dtd
+          for f in cpf.xsd xlink.xsd xml.xsd; do
+            curl -fsSL -o "$f" "https://eac.staatsbibliothek-berlin.de/schema/$f"
+          done
+      - run: pip install lxml
+      - run: python -I scripts/validar_xml.py "$RUNNER_TEMP/esquemas/ead.dtd" "$RUNNER_TEMP/esquemas/cpf.xsd" "$RUNNER_TEMP/xml"

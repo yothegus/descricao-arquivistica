@@ -1,0 +1,7 @@
+propriedades: 101 regras: 202 (esperado 202 )
+.anb-tipo-descricao .metadata-property[data-property-key="tipo_registro"] .metadata-property-key::after { content: "Tipo de registro"; }
+.anb-tipo-descricao .metadata-property[data-property-key="reference_code"] .metadata-property-key::after { content: "1.1 Código de referência"; }
+.anb-tipo-entidade .metadata-property[data-property-key="tipo_registro"] .metadata-property-key::after { content: "Tipo de registro"; }
+.anb-tipo-entidade .metadata-property[data-property-key="rel_superior"] .metadata-property-key::after { content: "3.2 Relacionamento hierárquico: superior"; }
+.anb-tipo-instituicao .metadata-property[data-property-key="tipo_registro"] .metadata-property-key::after { content: "Tipo de registro"; }
+.anb-tipo-instituicao .metadata-property[data-property-key="identificador"] .metadata-property-key::after { content: "1.1 Identificador"; }

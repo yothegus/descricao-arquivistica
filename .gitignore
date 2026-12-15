@@ -1,0 +1,14 @@
+# Dependências e saídas de build (o lançamento é montado pelo GitHub Actions)
+node_modules/
+main.js
+styles.css
+*.zip
+
+# Testes e ferramentas locais
+.testes/
+.hotreload
+data.json
+
+# Cofre de exemplo: o plugin compilado é copiado por npm run exemplo
+exemplo/.obsidian/plugins/
+exemplo/.obsidian/workspace*.json

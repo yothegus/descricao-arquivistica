@@ -1,0 +1,20 @@
+ordem no formulário: 1.5 Gêneros documentais | 1.5 Quantidade | 1.5 Unidade de medida | 1.5 Suportes | 1.5 Formato do arquivo (contêiner) | 1.5 Codec | 1.5 Duração (HH:MM:SS) | 1.5 Dimensão e suporte
+ok ordem 1.5 no formulário
+ok arquivo digital: formatos de contêiner
+ok arquivo digital: codec visível com valor
+ok fita: formatos físicos e rótulo do suporte
+ok fita: MP4 marcado fora da lista
+ok fita com codec preenchido: codec continua visível
+ok fita sem codec: campo oculto
+aba: Edição dos campos | Vocabulários controlados | Acréscimos locais às listas do 1.5
+aviso de repetido: "fita videomagnética" já está na lista.
+chips: Theora
+configurações salvas: {"especies":[{"valor":"cartão de memória","singular":"cartão de memória","plural":"cartões de memória","genero":"eletrônico","digital":true}],"formatosFisicos":[],"formatosDigitais":[],"codecs":["Theora"]} | gravações: 1 | avisos aos painéis: 1
+ok espécie local digital aplicada
+ok modal fechado e aba redesenhada
+toggles: Ponto de acesso: assunto tópico=true; Ponto de acesso: área geográfica=false; Ponto de acesso: entidade=false; Ponto de acesso: evento=false; Ponto de acesso: período=false
+aplicaA gravado: ["pa_eventos"] | termos preservados: 1 | 1 vocabulário(s) atualizado(s).
+ok aplicaA reescrito
+ok índice recarregado
+ok bloqueia vocabulário sem ponto de acesso
+FALHAS: 0

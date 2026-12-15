@@ -1,0 +1,5 @@
+									<dao linktype="simple" href="https://exemplo.org/acervo/telegrama-1892.pdf" title="telegrama-1892.pdf" actuate="onrequest" show="new"/>
+									<dao linktype="simple" href="file:///C:/Acervo%20Digital/FP/telegrama%201892.tif" title="Digitalização (TIFF)" actuate="onrequest" show="new"/>
+									<dao linktype="simple" href="file://servidor/acervo/tel.jpg" title="tel.jpg" actuate="onrequest" show="new"/>
+									<dao linktype="simple" href="file:///C:/Acervo/x.pdf" title="x.pdf" actuate="onrequest" show="new"/>
+									<dao linktype="simple" href="file:///C:/Acervo/com%20espa%C3%A7o.pdf" title="com espaço.pdf" actuate="onrequest" show="new"/>

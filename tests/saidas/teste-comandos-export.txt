@@ -1,0 +1,47 @@
+EAD disponível com entidade aberta: false
+
+[Dossie Tel] disponível: true
+  placeholder: Escopo da exportação EAD 2002
+  - Só esta nota: Dossiê BR RJANRIO FP.1.1.1.1 — Telegramas
+  - Esta nota e todos os níveis abaixo (2 unidades de descrição)
+  - Fundo inteiro: BR RJANRIO FP — Floriano Peixoto (7 unidades de descrição)
+
+[Fundo FP] disponível: true
+  placeholder: Escopo da exportação EAD 2002
+  - Só esta nota: Fundo BR RJANRIO FP — Floriano Peixoto
+  - Fundo inteiro (7 unidades de descrição)
+
+[Item 1] disponível: true
+  placeholder: Escopo da exportação EAD 2002
+  - Só esta nota: Item BR RJANRIO FP.1.1.1.1.1 — Telegrama a Deodoro
+  - Fundo inteiro: BR RJANRIO FP — Floriano Peixoto (7 unidades de descrição)
+
+[Acervo AN] disponível: true
+  placeholder: Escopo da exportação EAD 2002
+  - Só esta nota: Acervo BR RJANRIO — Acervo do Arquivo Nacional
+  - Esta nota e todos os níveis abaixo (9 unidades de descrição)
+
+EAC opções: [
+  'Só este registro: Peixoto, Floriano Vieira, 1839-1895',
+  'Todos os registros de entidade (5)'
+]
+EAC sem entidade aberta: [ 'Todos os registros de entidade (5)' ]
+
+Pastas: [ 'Exportações', 'Exportações/EAD', 'Exportações/EAC-CPF' ]
+Arquivos: [
+  'Exportações/EAD/BR RJANRIO FP.1.1.1.1 (só o nível).xml',
+  'Exportações/EAD/BR RJANRIO FP.1.1.1.1.xml',
+  'Exportações/EAD/BR RJANRIO FP.xml',
+  'Exportações/EAC-CPF/BR RJANRIO E-0001.xml',
+  'Exportações/EAC-CPF/Deodoro.xml',
+  'Exportações/EAC-CPF/E 2.xml',
+  'Exportações/EAC-CPF/F1.xml'
+]
+
+Avisos:
+  * EAD 2002 gravado em Exportações/EAD/BR RJANRIO FP.1.1.1.1 (só o nível).xml (1 unidade de descrição).
+  * EAD 2002 gravado em Exportações/EAD/BR RJANRIO FP.1.1.1.1.xml (2 unidades de descrição).
+  * EAD 2002 gravado em Exportações/EAD/BR RJANRIO FP.xml (7 unidades de descrição).
+  * EAD 2002 gravado em Exportações/EAD/BR RJANRIO FP.1.1.1.1 (só o nível).xml (1 unidade de descrição).
+  * EAC-CPF gravado em Exportações/EAC-CPF/BR RJANRIO E-0001.xml. 1 parágrafo(s) de 3.3 ficaram de fora: cite a entidade relacionada com [[link]] no parágrafo.
+  * EAC-CPF gravado em Exportações/EAC-CPF (4 arquivos). Não exportado(s): "Sem tipo": 1.1 Tipo de entidade vazio ou fora do vocabulário. 1 parágrafo(s) de 3.3 ficaram de fora: cite a entidade relacionada com [[link]] no parágrafo. 1 nota com erro de validação: confira o painel de pendências.

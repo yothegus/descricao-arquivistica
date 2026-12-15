@@ -1,0 +1,13 @@
+tipo: anb-arvore-arranjo | título: Árvore de arranjo | ícone: folder-tree
+cabeçalho: 4 descrições · 1 órfã(s)
+linhas:
+  FundoBR RJAN FPFloriano Peixoto
+  SérieBR RJAN FP.2Correspondência  ← ativa
+  DossiêBR RJAN FP.2.1Telegramas
+  SérieX1Série perdida
+órfãs: Notas órfãs (1) | Nível superior não encontrado: [[Sumiu]]
+abertos: Dossie 1 (nova aba: false) | Fundo FP (nova aba: tab)
+após recolher o fundo: 2 linhas visíveis; abertos continua 2
+após expandir tudo: 4 linhas
+após recolher tudo: 2 linhas
+onClose OK

@@ -1,0 +1,23 @@
+vista: anb-guia-preenchimento | Guia de preenchimento | book-open
+intervalos registrados: 1
+cabeçalho: Serie / Descrição arquivística (NOBRADE) · Série / 1.5 Dimensão (declarada na nota): Filmográficos 3 fitas videomagnéticas (VHS); duração total 04:10:00 / 1.5 Dimensão (declarada na nota): Filmográficos 3 fitas videomagnéticas (VHS); duração total 04:10:00
+campos (série): 30 → 1.4 Nível de descriçãoObrigatório ; 1.4 Nível superior ; 1.1 Código de referênciaObrigatório ; 1.2 TítuloObrigatório ; 1.3 Data(s) de produçãoObrigatório ; 1.3 Data inicial (ISO 8601)
+  sem tipo_registro: true | sem 1.3 data_topica (só 4–5): true
+seções: 19 → 3.1 Âmbito e conteúdoPresente ; 3.4 Sistema de arranjoPresente | botões 'Ir': 2
+[cursor 0 ---] atual: Clique numa propriedade ou ponha o cursor numa seção da nota para ver aqui a orientação do elemento.
+[cursor 3 titulo] atual: 1.2 TítuloObrigatórioNome da unidade: o título original, quando houver, ou um título atribuído pelo arquivista que a identifique.Exemplo: Correspondência recebidaNOBRADE 1.2  | destacado: 1.2 Título
+[cursor 5 item de produtores] atual: 2.1 Nome(s) do(s) produtor(es)ObrigatórioLinks para os registros de autoridade (ISAAR) de quem produziu ou acumulou os documentos. É obrigatório, mas os níveis inferiores herdam o produtor do nível superior.Exemplo: [[Peixoto, Floriano Vieira, 1839-1895]]NOBRADE 2.1  | destacado: 2.1 Nome(s) do(s) produtor(es)
+[cursor 6 chave fora do esquema] atual: A propriedade "minha_chave" não faz parte da lista deste tipo de registro.  | destacado: —
+[cursor 10 corpo de 3.1] atual: 3.1 Âmbito e conteúdoComplementa o título: contexto histórico e geográfico, tipos documentais, assuntos e organização da informação, na medida do nível.Exemplo: Cartas e telegramas trocados com chefes militares durante a Revolta da Armada.NOBRADE 3.1  | destacado: 3.1 Âmbito e conteúdo
+[cursor 12 corpo de 3.4] atual: 3.4 Sistema de arranjoComo a unidade está organizada: estágio do tratamento técnico, estrutura do arranjo e ordenação.Exemplo: Organizado em três séries; documentos em ordem cronológica.NOBRADE 3.4  | destacado: 3.4 Sistema de arranjo
+[cursor 14 depois de # 4] atual: Clique numa propriedade ou ponha o cursor numa seção da nota para ver aqui a orientação do elemento.  | destacado: —
+[foco em condicoes_acesso] atual: 4.1 Condições de acessoDiga se há restrição de acesso. Havendo, informe o tipo, a norma que a fundamenta e por quanto tempo vale.Exemplo: Sem restrições. / Acesso restrito a dados pessoais (Lei nº 12.527/2011).NOBRADE 4.1
+ir para 3.4 (fonte): cursor 11 | rolagem 11:true | foco {"focus":true}
+ir para 3.1 (leitura): Serie.md#3.1 Âmbito e conteúdo | Serie.md | false
+entidade — cabeçalho: Registro de autoridade (ISAAR(CPF)) | obrigatórios: 1.1 Tipo de entidade ; 1.2 Forma(s) autorizada(s) do nome ; 2.1 Datas de existência ; 4.1 Identificador do registro de autoridade
+sem tipo: "Solta" não é um registro do plugin: falta a propriedade tipo_registro.
+sem nota: Abra uma nota de descrição, entidade, instituição ou função para ver a orientação de preenchimento.
+tooltip antes do mouseover: null
+tooltip após mouseover: Identifica a unidade: código do país, código da entidade custodiadora (atribuído pelo CONARQ) e código da unidade, separados por espaço. Deve ser único; nos níveis inferiores, costuma prolongar o código do nível superior. Ex.: BR RJANRIO FP.1.2
+chave fora do esquema: null
+após descarregar: null | classe: (nenhuma)

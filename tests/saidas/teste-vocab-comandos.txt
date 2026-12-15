@@ -1,0 +1,21 @@
+comandos: [
+  'configurar-vocabularios | Configurar pontos de acesso dos vocabulários',
+  'importar-vocabulario | Importar vocabulário controlado (CSV)',
+  'inserir-termo-assuntos | Inserir termo controlado: assunto tópico',
+  'inserir-termo-lugares | Inserir termo controlado: área geográfica',
+  'inserir-termo-nomes | Inserir termo controlado: entidade',
+  'inserir-termo-eventos | Inserir termo controlado: evento',
+  'inserir-termo-periodos | Inserir termo controlado: período'
+]
+vocabulários carregados: [ 'voc-a (14)', 'voc-b (10)' ]
+eventos registrados após layout: [ 'create', 'modify', 'delete', 'rename' ]
+disponível com descrição aberta: true
+placeholder: Termo para ponto de acesso: assunto tópico (busca também nas remissivas)
+consulta 'a': 0 | Digite ao menos duas letras do termo ou da remissiva.
+consulta 'ananás': [ 'Abacaxi ⟵ Ananás' ]
+frontmatter: ["Abacaxi"]
+disponível sem nota: false
+avisos:
+  * Vocabulário ignorado (formato não reconhecido): Vocabulários/quebrado.json.
+  * "Ananás" é remissiva; "Abacaxi" incluído em ponto de acesso: assunto tópico.
+  * "Abacaxi" já estava em ponto de acesso: assunto tópico.

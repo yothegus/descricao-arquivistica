@@ -1,0 +1,607 @@
+/* src/estilos.css — Descrição Arquivística
+   Base escrita à mão do styles.css; o build acrescenta as regras de rótulo geradas do esquema.
+   Convenção: toda classe do plugin usa o prefixo "anb-" e apenas variáveis CSS do tema
+   (--text-normal, --text-muted, --background-modifier-border etc.), para funcionar
+   em temas claros, escuros e no mobile. */
+
+/* Rótulos da norma no painel de propriedades.
+   As regras por propriedade são geradas a partir do esquema (src/rotulos-css.ts). */
+.anb-registro {
+	--metadata-label-width: 15em;
+}
+
+.anb-registro .metadata-property-key::after {
+	flex: 1 1 auto;
+	min-width: 0;
+	padding: var(--size-2-2) var(--size-4-1);
+	font-size: var(--metadata-label-font-size);
+	font-weight: var(--metadata-label-font-weight);
+	color: var(--metadata-label-text-color);
+	line-height: var(--line-height-tight);
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+
+/* Botão de termo controlado ao lado de pa_assuntos e pa_lugares */
+.anb-registro .metadata-property > .anb-termo-botao {
+	flex: 0 0 auto;
+	align-self: flex-start;
+	margin-inline-start: var(--size-2-1);
+}
+
+/* Bloco de objetos digitais */
+.anb-od-item {
+	margin-bottom: var(--size-4-3);
+}
+
+.anb-od-cabeca {
+	display: flex;
+	align-items: center;
+	gap: var(--size-4-2);
+}
+
+.anb-od-icone {
+	display: flex;
+	color: var(--text-muted);
+}
+
+.anb-od-link {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.anb-od-link p {
+	margin: 0;
+}
+
+.anb-od-previa {
+	margin-top: var(--size-4-2);
+}
+
+.anb-od-midia {
+	display: block;
+	max-width: 100%;
+	max-height: 480px;
+	border-radius: var(--radius-s);
+}
+
+.anb-od-previa audio.anb-od-midia {
+	width: 100%;
+}
+
+.anb-od-botao {
+	margin-inline-end: var(--size-4-2);
+}
+
+.anb-od-vazio,
+.anb-od-nota,
+.anb-od-aviso {
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+}
+
+.anb-od-aviso {
+	color: var(--text-warning);
+}
+
+/* Formulário dos campos */
+.anb-sem-painel-propriedades .anb-registro .metadata-container {
+	display: none;
+}
+
+.anb-form-modal {
+	width: min(820px, 95vw);
+}
+
+.anb-form {
+	max-height: 65vh;
+	overflow-y: auto;
+	padding-inline-end: var(--size-4-2);
+}
+
+.anb-form-subtitulo {
+	margin-bottom: var(--size-4-2);
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+}
+
+.anb-form-area {
+	margin-bottom: var(--size-4-2);
+}
+
+.anb-form-area-titulo {
+	padding: var(--size-4-1) 0;
+	font-weight: var(--font-semibold);
+	cursor: pointer;
+}
+
+.anb-form-obrigatorio {
+	margin-inline-start: var(--size-4-2);
+	padding: 0 var(--size-4-1);
+	border: 1px solid var(--text-accent);
+	border-radius: var(--radius-s);
+	color: var(--text-accent);
+	font-size: var(--font-ui-smaller);
+	font-weight: var(--font-normal);
+}
+
+.anb-form-erro {
+	color: var(--text-error);
+	font-size: var(--font-ui-smaller);
+}
+
+.anb-form-erro:empty {
+	display: none;
+}
+
+.anb-form-campo textarea {
+	width: 100%;
+	min-height: 4em;
+}
+
+.anb-form-lista {
+	flex-wrap: wrap;
+}
+
+.anb-form-lista .setting-item-control {
+	flex: 1 1 100%;
+	flex-direction: column;
+	align-items: stretch;
+	gap: var(--size-4-2);
+	margin-top: var(--size-4-2);
+}
+
+.anb-form-itens {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--size-4-1);
+}
+
+.anb-form-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--size-2-1);
+	padding: var(--size-2-1) var(--size-4-2);
+	border-radius: var(--radius-l);
+	background-color: var(--background-modifier-hover);
+	font-size: var(--font-ui-small);
+	overflow-wrap: anywhere;
+}
+
+.anb-form-chip.is-quebrado {
+	color: var(--text-warning);
+}
+
+.anb-form-chip-remover {
+	display: flex;
+	cursor: pointer;
+	color: var(--text-muted);
+}
+
+.anb-form-chip-remover svg {
+	width: var(--icon-xs);
+	height: var(--icon-xs);
+}
+
+.anb-form-acrescentar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--size-4-2);
+}
+
+.anb-form-entrada {
+	flex: 1 1 16em;
+}
+
+.anb-form-sugestao-nota {
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+}
+
+.anb-form-rodape {
+	border-top: 1px solid var(--background-modifier-border);
+}
+
+.anb-guia-formulario {
+	margin-top: var(--size-4-2);
+}
+
+/* Termos em uso */
+.anb-termos-busca {
+	width: 100%;
+	margin-bottom: var(--size-4-2);
+}
+
+.anb-termos-grupo {
+	margin: var(--size-4-3) 0 var(--size-2-2);
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+	font-weight: var(--font-semibold);
+}
+
+.anb-termos-item {
+	font-size: var(--font-ui-small);
+}
+
+.anb-termos-resumo {
+	display: flex;
+	align-items: baseline;
+	gap: var(--size-4-1);
+	padding: var(--size-2-1) var(--size-4-1);
+	border-radius: var(--radius-s);
+	cursor: pointer;
+}
+
+.anb-termos-resumo:hover {
+	background-color: var(--background-modifier-hover);
+}
+
+.anb-termos-termo {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.anb-termos-contagem {
+	flex: 0 0 auto;
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+}
+
+.anb-termos-marca {
+	flex: 0 0 auto;
+	padding: 0 var(--size-4-1);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-s);
+	font-size: var(--font-ui-smaller);
+}
+
+.anb-termos-marca.is-fora {
+	color: var(--text-warning);
+	border-color: var(--text-warning);
+}
+
+.anb-termos-marca.is-remissiva {
+	color: var(--text-accent);
+	border-color: var(--text-accent);
+}
+
+.anb-termos-corpo {
+	padding: 0 var(--size-4-2) var(--size-4-2) var(--size-4-4);
+}
+
+.anb-termos-nota-link {
+	display: flex;
+	align-items: baseline;
+	gap: var(--size-4-2);
+	padding: var(--size-2-1) 0;
+}
+
+.anb-termos-nota-link.is-registro {
+	font-weight: var(--font-semibold);
+}
+
+.anb-termos-codigo,
+.anb-termos-vazio,
+.anb-termos-nota {
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+}
+
+/* Árvore de arranjo */
+.anb-arvore-cabecalho {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--size-4-2);
+	margin-bottom: var(--size-4-2);
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+}
+
+.anb-arvore-acoes {
+	display: flex;
+	gap: var(--size-2-1);
+}
+
+.anb-arvore-vazia {
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+}
+
+.anb-no-linha {
+	display: flex;
+	align-items: center;
+	gap: var(--size-4-1);
+	padding: var(--size-2-1) var(--size-4-1);
+	border-radius: var(--radius-s);
+	cursor: pointer;
+	white-space: nowrap;
+	overflow: hidden;
+	font-size: var(--font-ui-small);
+}
+
+.anb-no-linha:hover {
+	background-color: var(--background-modifier-hover);
+}
+
+.anb-no-linha.is-active {
+	background-color: var(--background-modifier-active-hover);
+}
+
+.anb-no-seta {
+	flex: 0 0 auto;
+	display: inline-flex;
+	width: var(--icon-s);
+	color: var(--text-faint);
+}
+
+.anb-no-seta svg {
+	width: var(--icon-xs);
+	height: var(--icon-xs);
+}
+
+.anb-no-nivel {
+	flex: 0 0 auto;
+	padding: 0 var(--size-4-1);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-s);
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+}
+
+.anb-no-nivel.is-invalido {
+	color: var(--text-error);
+	border-color: var(--text-error);
+}
+
+.anb-no-codigo {
+	flex: 0 1 auto;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	color: var(--text-muted);
+	font-family: var(--font-monospace-theme, monospace);
+	font-size: var(--font-ui-smaller);
+}
+
+.anb-no-titulo {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.anb-no-filhos {
+	margin-inline-start: var(--size-4-3);
+	padding-inline-start: var(--size-4-1);
+	border-inline-start: 1px solid var(--background-modifier-border);
+}
+
+.anb-no-aviso {
+	margin: 0 0 var(--size-2-2) calc(var(--icon-s) + var(--size-4-2));
+	color: var(--text-warning);
+	font-size: var(--font-ui-smaller);
+}
+
+.anb-arvore-orfas {
+	margin-top: var(--size-4-4);
+	padding-top: var(--size-4-2);
+	border-top: 1px solid var(--background-modifier-border);
+}
+
+.anb-arvore-orfas-titulo {
+	margin-bottom: var(--size-4-1);
+	color: var(--text-warning);
+	font-size: var(--font-ui-smaller);
+	font-weight: var(--font-semibold);
+}
+
+/* Painel de pendências (reaproveita .anb-no-linha, .anb-no-nivel, .anb-no-codigo e .anb-no-titulo) */
+.anb-pendencias-cabecalho {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--size-4-2);
+	margin-bottom: var(--size-4-2);
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+}
+
+.anb-pendencias-vazio {
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+}
+
+.anb-pend-nota {
+	margin-bottom: var(--size-4-3);
+}
+
+.anb-pend-contagem {
+	flex: 0 0 auto;
+	min-width: 1.6em;
+	padding: 0 var(--size-4-1);
+	border-radius: var(--radius-s);
+	text-align: center;
+	font-size: var(--font-ui-smaller);
+	font-weight: var(--font-semibold);
+}
+
+.anb-pend-contagem.is-erro {
+	color: var(--text-on-accent);
+	background-color: var(--background-modifier-error);
+}
+
+.anb-pend-contagem.is-aviso {
+	color: var(--text-warning);
+	border: 1px solid var(--text-warning);
+}
+
+.anb-pend-lista {
+	margin: var(--size-2-1) 0 0;
+	padding-inline-start: calc(var(--icon-s) + var(--size-4-3));
+	color: var(--text-normal);
+	font-size: var(--font-ui-smaller);
+}
+
+.anb-pend-item {
+	margin-bottom: var(--size-2-1);
+}
+
+.anb-pend-item.is-erro::marker {
+	color: var(--text-error);
+}
+
+.anb-pend-item.is-aviso::marker {
+	color: var(--text-warning);
+}
+
+/* Guia de preenchimento */
+.anb-guia-vazio,
+.anb-guia-dica {
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+}
+
+.anb-guia-cabecalho {
+	margin-bottom: var(--size-4-2);
+}
+
+.anb-guia-nota {
+	font-weight: var(--font-semibold);
+	overflow-wrap: anywhere;
+}
+
+.anb-guia-tipo {
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+}
+
+.anb-guia-dimensao {
+	margin-top: var(--size-2-2);
+	font-size: var(--font-ui-smaller);
+	overflow-wrap: anywhere;
+}
+
+.anb-guia-dimensao-nota {
+	color: var(--text-muted);
+}
+
+/* Elemento atual: fica no topo enquanto a lista rola */
+.anb-guia-atual {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	margin-bottom: var(--size-4-3);
+	padding: var(--size-4-2);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-m);
+	background-color: var(--background-secondary);
+	font-size: var(--font-ui-small);
+}
+
+.anb-guia-atual-titulo {
+	margin-bottom: var(--size-2-2);
+	font-weight: var(--font-semibold);
+}
+
+.anb-guia-grupo {
+	margin: var(--size-4-3) 0 var(--size-2-2);
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+	font-weight: var(--font-semibold);
+}
+
+.anb-guia-item {
+	border-radius: var(--radius-s);
+	font-size: var(--font-ui-small);
+}
+
+.anb-guia-item.is-atual {
+	background-color: var(--background-modifier-active-hover);
+}
+
+.anb-guia-resumo {
+	display: flex;
+	align-items: baseline;
+	gap: var(--size-4-1);
+	padding: var(--size-2-1) var(--size-4-1);
+	border-radius: var(--radius-s);
+	cursor: pointer;
+}
+
+.anb-guia-resumo:hover {
+	background-color: var(--background-modifier-hover);
+}
+
+.anb-guia-rotulo {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.anb-guia-marca {
+	flex: 0 0 auto;
+	align-self: center;
+	width: fit-content;
+	padding: 0 var(--size-4-1);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-s);
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+}
+
+.anb-guia-marca.is-obrigatorio {
+	color: var(--text-accent);
+	border-color: var(--text-accent);
+}
+
+.anb-guia-marca.is-presente {
+	color: var(--text-success);
+	border-color: var(--text-success);
+}
+
+.anb-guia-marca.is-ausente {
+	color: var(--text-faint);
+}
+
+.anb-guia-corpo {
+	padding: 0 var(--size-4-2) var(--size-4-2) var(--size-4-4);
+}
+
+.anb-guia-atual .anb-guia-corpo {
+	padding: 0;
+}
+
+.anb-guia-texto,
+.anb-guia-exemplo {
+	margin: var(--size-2-2) 0;
+	line-height: var(--line-height-normal);
+}
+
+.anb-guia-exemplo {
+	color: var(--text-muted);
+	overflow-wrap: anywhere;
+}
+
+.anb-guia-exemplo-rotulo {
+	font-weight: var(--font-semibold);
+}
+
+.anb-guia-norma {
+	color: var(--text-faint);
+	font-size: var(--font-ui-smaller);
+}
+
+.anb-guia-ir {
+	margin-top: var(--size-4-2);
+}
+
+/* Importação: resumo dos arquivos escolhidos */
+.anb-importacao-resumo ul {
+	margin: 0 0 var(--size-4-2);
+	padding-inline-start: var(--size-4-5);
+}
+
+.anb-importacao-erro {
+	color: var(--text-error);
+}

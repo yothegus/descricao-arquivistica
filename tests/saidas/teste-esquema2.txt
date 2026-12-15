@@ -1,0 +1,17 @@
+acervo                       descricao    chaves=25 seções=7
+acervo_subunidade            descricao    chaves=26 seções=7
+fundo                        descricao    chaves=33 seções=19
+secao                        descricao    chaves=31 seções=12
+subsecao                     descricao    chaves=31 seções=12
+serie                        descricao    chaves=31 seções=13
+subserie                     descricao    chaves=31 seções=13
+dossie                       descricao    chaves=33 seções=14
+item                         descricao    chaves=33 seções=10
+isaar-entidade               entidade     chaves=27 seções=9
+isdiah-instituicao           instituicao  chaves=17 seções=17
+isdf-funcao                  funcao       chaves=22 seções=7
+descricao: 35 propriedades, 19 seções, obrigatórias: tipo_registro, level, reference_code, titulo, datas, dimensao_suporte, produtores, condicoes_acesso
+entidade: 27 propriedades, 9 seções, obrigatórias: tipo_registro, tipo_entidade, forma_autorizada, datas_existencia, identificador_registro
+instituicao: 17 propriedades, 17 seções, obrigatórias: tipo_registro, identificador, forma_autorizada, enderecos
+funcao: 22 propriedades, 7 seções, obrigatórias: tipo_registro, tipo_funcao, forma_autorizada, identificador_registro
+erros: 0

@@ -1,0 +1,10 @@
+ead-fundo-completo notas: 7
+ead-serie-so-nivel notas: 1
+ead-serie-abaixo notas: 4
+ead-acervo-completo notas: 9
+ead-colecao notas: 1
+eac Peixoto arquivo: BR RJANRIO E-0001.xml semRelacao: 1
+eac Deodoro arquivo: Deodoro.xml semRelacao: 0
+eac Exercito arquivo: E 2.xml semRelacao: 0
+eac Familia arquivo: F1.xml semRelacao: 0
+eac Sem tipo ERRO: "Sem tipo": 1.1 Tipo de entidade vazio ou fora do vocabulário.

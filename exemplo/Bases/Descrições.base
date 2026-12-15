@@ -1,0 +1,32 @@
+# Todas as descrições (NOBRADE), agrupadas por nível.
+filters:
+  and:
+    - tipo_registro == "descricao"
+properties:
+  note.reference_code:
+    displayName: Código de referência
+  note.titulo:
+    displayName: Título
+  note.level:
+    displayName: Nível
+  note.datas:
+    displayName: Datas
+  note.dimensao_quantidade:
+    displayName: Quantidade
+  note.dimensao_unidade:
+    displayName: Unidade de medida
+  note.dimensao_suporte:
+    displayName: Dimensão e suporte
+views:
+  - type: table
+    name: Por nível
+    groupBy:
+      property: note.level
+      direction: ASC
+    order:
+      - note.reference_code
+      - note.titulo
+      - note.datas
+      - note.dimensao_quantidade
+      - note.dimensao_unidade
+      - note.dimensao_suporte

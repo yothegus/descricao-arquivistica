@@ -1,0 +1,47 @@
+# Itens com duração (HH:MM:SS): soma em segundos e em horas.
+# A duração é texto; a fórmula converte "01:32:10" em 5530 segundos.
+filters:
+  and:
+    - tipo_registro == "descricao"
+    - formula.segundos > 0
+formulas:
+  segundos: 'if(dimensao_duracao, dimensao_duracao.split(":").reduce(acc * 60 + number(value), 0))'
+  horas: 'if(formula.segundos, (formula.segundos / 3600).round(2))'
+properties:
+  note.reference_code:
+    displayName: Código de referência
+  note.titulo:
+    displayName: Título
+  note.dimensao_quantidade:
+    displayName: Quantidade
+  note.dimensao_unidade:
+    displayName: Unidade de medida
+  note.dimensao_formato:
+    displayName: Formato
+  note.dimensao_codec:
+    displayName: Codec
+  note.dimensao_duracao:
+    displayName: Duração
+  formula.segundos:
+    displayName: Segundos
+  formula.horas:
+    displayName: Horas
+summaries:
+  Duração total: 'values.filter(value).reduce(acc + number(value), 0)'
+views:
+  - type: table
+    name: Durações
+    order:
+      - note.reference_code
+      - note.titulo
+      - note.dimensao_quantidade
+      - note.dimensao_unidade
+      - note.dimensao_formato
+      - note.dimensao_codec
+      - note.dimensao_duracao
+      - formula.segundos
+      - formula.horas
+    summaries:
+      note.dimensao_quantidade: Sum
+      formula.segundos: Duração total
+      formula.horas: Sum

@@ -1,0 +1,16 @@
+tipo: anb-pendencias | título: Pendências de descrição | ícone: document
+cabeçalho: 1 erro(s) · 1 aviso(s) · 4 registro(s)
+  Série | BR RJAN FP.2 | Serie 2 | 1  ← ativa
+      is-erro: Obrigatório não preenchido: 1.2 Título (NOBRADE 1.2).
+  Série | BR RJAN FP.10 | Telegramas | 1
+      is-aviso: 1.3 Data inicial (ISO 8601) vazia: recomendada para indexação e intercâmbio (NOBRADE 1.3.2.7).
+após ocultar avisos:
+  Série | BR RJAN FP.2 | Serie 2 | 1  ← ativa
+      is-erro: Obrigatório não preenchido: 1.2 Título (NOBRADE 1.2).
+aberto pelo clique: Serie 2 (nova aba: tab)
+busca — placeholder: Código de referência, título ou nível…
+busca — itens:
+  BR RJAN FP — Floriano Peixoto (Fundo)
+  BR RJAN FP.2 — Serie 2 (Série)
+  BR RJAN FP.10 — Telegramas (Série)
+busca — escolhido: Serie 2 (nova aba: false)

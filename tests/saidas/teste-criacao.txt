@@ -1,0 +1,24 @@
+comandos: Nova descrição: Acervo da entidade custodiadora (nível 0) | Nova descrição: Acervo da subunidade custodiadora (nível 0,5) | Nova descrição: Fundo (nível 1) | Nova descrição: Coleção (nível 1) | Nova descrição: Seção (nível 2) | Nova descrição: Subseção (nível 2,5) | Nova descrição: Série (nível 3) | Nova descrição: Subsérie (nível 3,5) | Nova descrição: Dossiê (nível 4) | Nova descrição: Processo (nível 4) | Nova descrição: Item documental (nível 5) | Novo registro de autoridade (ISAAR): Entidade coletiva | Novo registro de autoridade (ISAAR): Pessoa | Novo registro de autoridade (ISAAR): Família | Nova instituição com acervo arquivístico (ISDIAH) | Nova descrição de função (ISDF): Função | Nova descrição de função (ISDF): Subfunção | Nova descrição de função (ISDF): Procedimento operacional | Nova descrição de função (ISDF): Atividade | Nova descrição de função (ISDF): Tarefa | Nova descrição de função (ISDF): Transação
+
+[Fundo sem título.md] level: fundo | parent_id: "" | reference_code: "BR " | (sem colecionador) | data_descricao: 2026-12-15
+
+[Série sem título.md] level: serie | parent_id: "[[Fundo sem título]]" | reference_code: "BR RJAN FP" | (sem colecionador) | data_descricao: 2026-12-15
+
+[Série sem título 2.md] level: serie | parent_id: "" | reference_code: "BR " | (sem colecionador) | data_descricao: 2026-12-15
+
+[Item sem título.md] level: item | parent_id: "" | reference_code: "BR " | (sem colecionador) | data_descricao: 2026-12-15
+
+[Processo sem título.md] level: processo | parent_id: "[[Série sem título 2]]" | reference_code: "BR " | (sem colecionador) | data_descricao: 2026-12-15
+
+[Item sem título 2.md] level: item | parent_id: "[[Processo sem título]]" | reference_code: "BR " | (sem colecionador) | data_descricao: 2026-12-15
+
+[Coleção sem título.md] level: colecao | parent_id: "" | reference_code: "BR " | colecionador: "" | data_descricao: 2026-12-15
+
+avisos:
+Nota criada (Fundo), sem nível superior.
+Nota criada (Série), vinculada a Fundo sem título.
+Nota criada (Série) sem nível superior. Para vincular, rode o comando com a nota superior aberta.
+Nota criada (Item documental) sem nível superior. Para vincular, rode o comando com a nota superior aberta.
+Nota criada (Processo), vinculada a Série sem título 2.
+Nota criada (Item documental), vinculada a Processo sem título.
+Nota criada (Coleção), sem nível superior.

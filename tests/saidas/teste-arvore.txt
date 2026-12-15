@@ -1,0 +1,21 @@
+total: 14
+- [colecao] BR RJAN AA  Coleção
+- [fundo] BR RJAN FP  Floriano Peixoto
+  - [serie] BR RJAN FP.2  Série dois
+    - [dossie] BR RJAN FP.2.1  Dossiê (parent_id sem aspas)
+      - [item] BR RJAN FP.2.1/1  Item com #seção
+  - [serie] BR RJAN FP.10  Série dez
+  - [serie] (sem código)  Sem codigo
+- [?] Z  Nivel ruim
+órfãs:
+  * ciclo | ref="[[Ciclo B]]"
+    - [serie] C.A  Ciclo A
+      - [subserie] C.B  Ciclo B
+  * ciclo | ref="[[Auto]]"
+    - [dossie] C.S  Auto
+  * sem-superior | ref=""
+    - [serie] X1  Orfa vazia
+  * superior-inexistente | ref="[[Nao existe]]"
+    - [serie] X2  Orfa inexistente
+  * superior-nao-descricao | ref="[[Pessoa]]"
+    - [serie] X3  Orfa entidade

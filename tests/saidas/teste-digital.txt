@@ -1,0 +1,41 @@
+ordem 1.5: generos_documentais, dimensao_quantidade, dimensao_unidade, suportes, dimensao_formato, dimensao_codec, dimensao_duracao, dimensao_suporte
+ok ordem 1.5
+ok sem gênero audiovisual nem suporte digital
+ok formatos = físicos + digitais
+ok arquivo digital é digital; fita não
+listas lidas: {"especies":[{"valor":"cartucho de jogo","singular":"cartucho de jogo","plural":"cartuchos de jogo","genero":"eletrônico"}],"formatosFisicos":["Video 2000"],"formatosDigitais":["OGV"],"codecs":["Theora"]}
+ok lerListasLocais filtra
+ok lerListasLocais vazio
+ok espécie local no vocabulário do esquema
+ok acréscimos marcados como locais
+ok formato local físico/digital separado
+ok acréscimo repetido ignorado
+ok 8.1 inteiro controlável
+coleção: Eletrônicos 2 arquivos digitais (MKV (Matroska): FFV1, PCM (sem compressão)), 3 arquivos digitais (MP4: H.264/AVC, AAC), 1 arquivo digital (VHS), 3 cartuchos de jogo (Video 2000), 1 arquivo digital; Filmográficos 1 fita videomagnética (MP4: H.264/AVC); duração total 04:40:00
+ok parcelas por contêiner e codec
+validação 1.5:
+  [Fita] aviso: 1.5 Formato "MP4" é de arquivo digital, mas a unidade "fita videomagnética" não é arquivo digital.
+  [Fita] aviso: 1.5 Codec informado para a unidade "fita videomagnética", que não é arquivo digital.
+  [Digital fisico] aviso: 1.5 Formato "VHS" é de suporte físico, mas a unidade "arquivo digital" é arquivo digital.
+ok aviso: contêiner em fita
+ok aviso: codec em fita
+ok aviso: formato físico em arquivo digital
+ok espécie e formato locais aceitos
+ok matriz sem aviso de formato
+				<extent unit="arquivos digitais (MKV (Matroska): FFV1, PCM (sem compressão))">2</extent>
+				<extent unit="arquivos digitais (MP4: H.264/AVC, AAC)">3</extent>
+				<extent unit="fitas videomagnéticas (MP4: H.264/AVC)">1</extent>
+				<extent unit="arquivos digitais (VHS)">1</extent>
+<name source="historia" authfilenumber="N1">Guarda Nacional</name>
+<subject altrender="evento" source="historia" authfilenumber="E1">Proclamação da República</subject>
+<subject altrender="evento">Evento livre</subject>
+<subject altrender="periodo" source="historia" authfilenumber="P1">Primeira República</subject>
+ok evento controlado com source
+ok evento livre sem source
+ok período controlado
+ok nome em texto controlado
+validação 8.1: 8.1 Ponto de acesso: evento: "Evento livre" não consta de História.
+ok termo livre de evento avisado
+ok extent com codec
+ok restaura listas
+FALHAS: 0

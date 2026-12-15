@@ -1,0 +1,18 @@
+{
+	"types": {
+		"dimensao_quantidade": "number",
+		"data_descricao": "date",
+		"data_revisao": "date",
+		"generos_documentais": "multitext",
+		"suportes": "multitext",
+		"dimensao_codec": "multitext",
+		"produtores": "multitext",
+		"objetos_digitais": "multitext",
+		"funcoes": "multitext",
+		"pa_assuntos": "multitext",
+		"pa_lugares": "multitext",
+		"pa_nomes": "multitext",
+		"pa_eventos": "multitext",
+		"pa_periodos": "multitext"
+	}
+}
