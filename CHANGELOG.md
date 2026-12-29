@@ -1,6 +1,6 @@
 # Mudanças
 
-## Não lançado
+## 1.1.0 (2026-12-29)
 
 - Raízes externas: objetos digitais fora do cofre podem ser gravados como `acervo:Fotos/1970/catedral.jpg`, e cada computador informa onde a pasta está (unidade, pasta de rede, macOS ou Linux). A pasta fica só no computador, fora das notas e do `data.json`.
 - O formulário e a importação convertem o caminho completo em relativo quando o arquivo está dentro de uma raiz configurada.

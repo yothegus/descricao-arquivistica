@@ -95,7 +95,7 @@ objetos_digitais:
 - A pasta fica no armazenamento local do Obsidian para este cofre. Se o cofre for movido ou aberto de novo como outro cofre, informe a pasta outra vez. Requer Obsidian 1.8.7 ou mais novo.
 - Se a raiz for `Z:\Acervo`, um caminho colado como `\\SERVIDOR\…` não é reconhecido como o mesmo lugar, e vice-versa. Cole o caminho na mesma forma da raiz.
 - Em pasta de rede (`\\SERVIDOR\…`), a nota mostra o link, mas não a prévia. Com unidade mapeada, mostra os dois.
-- As raízes existem a partir da versão seguinte à 1.0.1 (ver [CHANGELOG](CHANGELOG.md)). Para usá-las em equipe, veja [Implantação e trabalho em equipe](docs/implantacao.md).
+- As raízes existem a partir da versão 1.1.0 do plugin. Para usá-las em equipe, veja [Implantação e trabalho em equipe](docs/implantacao.md).
 - Usar raízes é opcional: endereços da web, `file://` e caminhos completos continuam funcionando.
 
 ## Documentação

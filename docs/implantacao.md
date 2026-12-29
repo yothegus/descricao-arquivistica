@@ -2,7 +2,7 @@
 
 Como organizar o cofre e os arquivos digitais no uso individual, em equipes pequenas e em órgãos públicos. O plugin não sincroniza nada nem depende de ferramenta de sincronização: ele lê e grava notas numa pasta, e serve qualquer meio que mantenha essa pasta igual nos computadores.
 
-As raízes externas, usadas em todos os cenários, existem a partir da versão seguinte à 1.0.1 (ver [CHANGELOG](../CHANGELOG.md)) e pedem o Obsidian 1.8.7 ou mais novo.
+As raízes externas, usadas em todos os cenários, existem a partir da versão 1.1.0 do plugin e pedem o Obsidian 1.8.7 ou mais novo.
 
 - [Duas camadas](#duas-camadas)
 - [O que compartilhar](#o-que-compartilhar)

@@ -1,6 +1,6 @@
 {
 	"name": "descricao-arquivistica",
-	"version": "1.0.1",
+	"version": "1.1.0",
 	"description": "Plugin do Obsidian para descrição arquivística multinível (NOBRADE, ISAAR(CPF), ISDIAH, ISDF), com importação e exportação EAD 2002 e EAC-CPF.",
 	"main": "main.js",
 	"type": "module",
