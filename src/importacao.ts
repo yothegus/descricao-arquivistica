@@ -8,6 +8,7 @@ import { nivelPorId, type IdNivel } from "./esquema/niveis";
 import type { DefSecao } from "./esquema/tipos";
 import { anexarSecao, type DescricaoImportada, type EntidadeImportada, type Lote, type RefInstituicao, type RefNome, type Valor } from "./importacao-modelo";
 import { MODELO_ENTIDADE, MODELO_INSTITUICAO, MODELO_POR_NIVEL } from "./modelos";
+import { enderecoParaNota, lerRaizes, type Raizes } from "./raizes";
 import { hoje, nmtoken, textoDe } from "./valores";
 import { chaveBusca } from "./vocabulario";
 
@@ -126,12 +127,14 @@ class Importador {
 	private readonly avisos: string[] = [];
 	private readonly data = hoje();
 	private readonly pastaAutoridades: string;
+	private readonly raizes: Raizes;
 
 	constructor(
 		private readonly app: App,
 		private readonly pasta: string,
 	) {
 		this.pastaAutoridades = normalizePath(`${pasta}/${SUBPASTA_AUTORIDADES}`);
+		this.raizes = lerRaizes(app);
 		this.indexar();
 	}
 
@@ -370,6 +373,8 @@ class Importador {
 
 		const definir: Record<string, string> = { level: yamlValor(d.nivel) };
 		for (const [chave, valor] of Object.entries(d.campos)) definir[chave] = yamlValor(valor);
+		const objetos = d.campos["objetos_digitais"];
+		if (typeof objetos === "object") definir["objetos_digitais"] = yamlValor(objetos.map((o) => enderecoParaNota(o, this.raizes) ?? o));
 		if (pai !== null) definir["parent_id"] = yamlValor(this.link(pai, caminho));
 		if (d.nomes.produtores.length > 0) definir["produtores"] = yamlValor(await this.nomes(d.nomes.produtores, caminho));
 		if (d.nomes.colecionador.length > 0) definir["colecionador"] = yamlValor((await this.nomes(d.nomes.colecionador.slice(0, 1), caminho))[0]!);

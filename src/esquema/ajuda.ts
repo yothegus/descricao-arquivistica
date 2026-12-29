@@ -127,8 +127,8 @@ const DESCRICAO_PROPRIEDADES: Tabela = {
 	idiomas: { texto: "Códigos ISO 639-2 dos idiomas dos documentos. Observações vão na seção 4.3.", exemplo: "por, fre" },
 	escritas: { texto: "Códigos ISO 15924 dos sistemas de escrita dos documentos.", exemplo: "Latn" },
 	objetos_digitais: {
-		texto: "Endereços de representantes digitais da unidade, na web ou no computador, sem copiá-los para o cofre. Na EAD, viram <dao>. Para vê-los clicáveis e com prévia na nota, use o comando de inserir o bloco de objetos digitais.",
-		exemplo: "https://repositorio.exemplo.org/doc.pdf ou file:///C:/Acervo/doc.pdf",
+		texto: "Endereços de representantes digitais, na web ou no computador, sem copiá-los para o cofre. Com raiz externa (configurações do plugin), o caminho vale em qualquer computador. Na EAD, viram <dao>. Para ver links e prévias na nota, insira o bloco de objetos digitais.",
+		exemplo: "https://exemplo.org/doc.pdf, acervo:Fotos/1970/a.jpg ou file:///C:/Acervo/doc.pdf",
 	},
 	funcoes: { texto: "Links para as descrições de função (ISDF) que os documentos registram.", exemplo: "[[Governar a República]]" },
 	pa_assuntos: {

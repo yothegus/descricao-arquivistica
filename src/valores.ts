@@ -1,5 +1,6 @@
 // src/valores.ts
 import { primeiroTexto } from "./arvore";
+import { lerCaminhoLogico, uriLogica, type CaminhoLogico } from "./caminhos";
 
 /** Texto de um valor escalar do frontmatter; números e datas viram texto. */
 export function textoDe(valor: unknown): string {
@@ -62,6 +63,8 @@ export interface ObjetoDigital {
 	readonly uri: string;
 	/** Rótulo do link Markdown ou, sem ele, o nome do arquivo no endereço. */
 	readonly rotulo: string;
+	/** Só em "prefixo:pasta/arquivo": a uri é lógica, e a pasta da raiz depende do computador (raizes.ts). */
+	readonly externo?: CaminhoLogico;
 }
 
 /** Último trecho do caminho, decodificado: ".../Oficio%2012.pdf" → "Oficio 12.pdf". */
@@ -92,13 +95,27 @@ export function normalizarEndereco(bruto: string): string | null {
 	}
 }
 
-/** Endereço solto ou "[rótulo](endereço)" / "[rótulo](<endereço com espaços>)"; null se não for endereço. */
-export function lerObjetoDigital(texto: string): ObjetoDigital | null {
+/** Separa "[rótulo](endereço)" ou "[rótulo](<endereço com espaços>)"; sem essa forma, tudo é endereço. */
+export function separarRotulo(texto: string): { readonly rotulo: string; readonly endereco: string } {
 	const md = /^\[([^\]]*)\]\((?:<([^>]+)>|([^)\s]+))\)$/.exec(texto.trim());
-	const uri = normalizarEndereco(md !== null ? (md[2] ?? md[3] ?? "") : texto);
-	if (uri === null) return null;
-	const rotulo = md?.[1]?.trim() ?? "";
-	return { uri, rotulo: rotulo !== "" ? rotulo : nomeNoEndereco(uri) };
+	return md !== null ? { rotulo: md[1]?.trim() ?? "", endereco: md[2] ?? md[3] ?? "" } : { rotulo: "", endereco: texto };
+}
+
+/** Link Markdown na forma que separarRotulo lê de volta; sem rótulo, só o endereço. */
+export function comRotulo(rotulo: string, endereco: string): string {
+	if (rotulo === "") return endereco;
+	return /[()\s]/.test(endereco) ? `[${rotulo}](<${endereco}>)` : `[${rotulo}](${endereco})`;
+}
+
+/** Endereço, com ou sem rótulo, ou caminho com raiz externa ("acervo:Fotos/x.jpg"); null se não for nenhum deles. */
+export function lerObjetoDigital(texto: string): ObjetoDigital | null {
+	const { rotulo, endereco } = separarRotulo(texto);
+	const uri = normalizarEndereco(endereco);
+	if (uri !== null) return { uri, rotulo: rotulo !== "" ? rotulo : nomeNoEndereco(uri) };
+	const externo = lerCaminhoLogico(endereco);
+	const logica = externo !== null ? uriLogica(externo) : null;
+	if (externo === null || logica === null) return null;
+	return { uri: logica, rotulo: rotulo !== "" ? rotulo : (externo.caminho.split("/").pop() ?? externo.caminho), externo };
 }
 
 /** Nomes em português dos códigos ISO 639-2 mais usados; outros códigos saem como estão. */

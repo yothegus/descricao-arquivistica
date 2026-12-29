@@ -9,6 +9,7 @@ import { escolherIcone } from "./icones";
 import { lerDuracao, lerQuantidade } from "./medidas";
 import { TIPOS_REGISTRO } from "./rotulos-css";
 import { exigida } from "./validacao";
+import { enderecoParaNota, lerRaizes, textoRaizAusente, uriNesteComputador } from "./raizes";
 import { isoValida, itensDe, lerObjetoDigital, nomeVisivel, textoDe, vazio } from "./valores";
 import { PROPRIEDADES_VOCABULARIO, chaveBusca } from "./vocabulario";
 import { abrirSeletorTermo, haVocabularioPara } from "./vocabulario-comandos";
@@ -386,12 +387,14 @@ export class FormularioCampos extends Modal {
 					const incluir = (): void => {
 						const texto = entrada.value.trim();
 						if (texto === "") return;
-						if (lerObjetoDigital(texto) === null) {
+						// Arquivo dentro de uma raiz externa deste computador fica relativo a ela.
+						const endereco = enderecoParaNota(texto, lerRaizes(this.app));
+						if (endereco === null) {
 							mostrarErro("não é endereço da web, endereço file:// nem caminho de arquivo.");
 							return;
 						}
 						mostrarErro("");
-						adicionar(texto);
+						adicionar(endereco);
 					};
 					entrada.addEventListener("keydown", (evento) => {
 						if (evento.key === "Enter" && !evento.isComposing) {
@@ -451,7 +454,10 @@ export class FormularioCampos extends Modal {
 			const link = ehLink(item);
 			const objeto = p.tipo === "lista-uri" ? lerObjetoDigital(item) : null;
 			chip.createSpan({ text: link ? nomeVisivel(item) : (objeto?.rotulo ?? item) });
-			if (objeto !== null) chip.setAttribute("title", objeto.uri);
+			if (objeto !== null) {
+				const uri = uriNesteComputador(objeto, lerRaizes(this.app));
+				chip.setAttribute("title", objeto.externo === undefined ? objeto.uri : `${item}\n${uri ?? textoRaizAusente(objeto.externo)}`);
+			}
 			if (link && this.app.metadataCache.getFirstLinkpathDest(nomeVisivel(item), this.arquivo.path) === null) {
 				chip.addClass("is-quebrado");
 				chip.setAttribute("title", "Link sem nota correspondente");

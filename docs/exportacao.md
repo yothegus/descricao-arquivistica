@@ -17,7 +17,7 @@ O escopo é escolhido na hora: só a nota, a nota com os níveis abaixo dela, ou
 | `produtores`, `colecionador` | `did/origination` (`persname`, `corpname`, `famname`) |
 | `entidade_custodiadora` | `did/repository` (na raiz e onde a nota declara a sua) |
 | `idiomas`, `escritas`, seção 4.3 | `did/langmaterial` |
-| `objetos_digitais` | `did/dao` (só o endereço) |
+| `objetos_digitais` | `did/dao` (só o endereço). Com raiz externa, `@href` leva o caminho lógico codificado (`acervo:D%C3%A9cada%20de%2070/ata.pdf`), nunca a pasta do computador; outros sistemas precisam saber a que lugar `acervo` corresponde |
 | `data_topica`, `indicacao_responsabilidade` | `did/note` com rótulo |
 | Seções 2.2 a 6.2 | `bioghist`, `custodhist`, `acqinfo`, `scopecontent`, `appraisal`, `accruals`, `arrangement`, `userestrict`, `phystech`, `otherfindaid`, `originalsloc`, `altformavail`, `relatedmaterial`, `bibliography`, `odd` |
 | `condicoes_acesso` | `accessrestrict` |

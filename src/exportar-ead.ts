@@ -277,7 +277,8 @@ class GeradorEad {
 				]),
 			linguas.length > 0 && el("langmaterial", {}, linguas),
 			notaIdioma !== "" && el("langmaterial", {}, [notaIdioma]),
-			// Só o endereço vai para o XML; o objeto digital continua onde está.
+			// Só o endereço vai para o XML; o objeto digital continua onde está. Com raiz externa, vai o
+			// caminho lógico (acervo:…), nunca a pasta deste computador.
 			...objetos.map((o) => el("dao", { linktype: "simple", href: o.uri.replace(/ /g, "%20"), title: o.rotulo, actuate: "onrequest", show: "new" })),
 			dataTopica !== "" && el("note", { label: "Data tópica" }, [el("p", {}, [dataTopica])]),
 			responsabilidade.length > 0 && el("note", { label: "Indicação de responsabilidade" }, responsabilidade.map((r) => el("p", {}, [r]))),

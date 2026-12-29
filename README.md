@@ -67,6 +67,35 @@ Requer Obsidian 1.7.2 ou mais novo, no computador ou no celular.
 | Edição dos campos | Painel de propriedades do Obsidian ou formulário em janela (o painel fica oculto nas notas do plugin) |
 | Vocabulários controlados | Que pontos de acesso cada vocabulário controla |
 | Acréscimos locais às listas do 1.5 | Unidades de medida, formatos e codecs que faltam nas listas; gêneros e suportes seguem a NOBRADE |
+| Raízes externas | Pastas fora do cofre com objetos digitais; a pasta informada vale só para o computador em uso |
+
+## Objetos digitais fora do cofre: raízes externas
+
+Um endereço como `file:///C:/Users/ana/Fotos/catedral.jpg` só funciona no computador de Ana. Com uma raiz externa, a nota guarda um nome curto e o caminho a partir dele, e cada computador informa onde a pasta está:
+
+```yaml
+objetos_digitais:
+  - acervo:Fotos/1970/catedral.jpg
+  - "[Ata de 1970](<acervo:Década de 70 (Original)/ata 1.pdf>)"
+```
+
+| Computador | Raiz `acervo` | O link abre |
+| --- | --- | --- |
+| Windows, unidade mapeada ou HD externo | `Z:\Acervo\` | `Z:\Acervo\Fotos\1970\catedral.jpg` |
+| Windows, pasta de rede | `\\SERVIDOR\Patrimonio\Acervo\` | `\\SERVIDOR\Patrimonio\Acervo\Fotos\1970\catedral.jpg` |
+| macOS ou Linux | `/mnt/patrimonio/` | `/mnt/patrimonio/Fotos/1970/catedral.jpg` |
+
+1. Em Configurações do plugin → Raízes externas, informe o nome (por exemplo `acervo`) e a pasta neste computador.
+2. No formulário dos campos, cole o caminho completo do arquivo. Se ele estiver dentro da pasta, é gravado como `acervo:…`; se não, o caminho absoluto fica como está, com `/` no lugar de `\`.
+3. Em outro computador, ou quando o HD externo mudar de letra, informe só a nova pasta. As notas não mudam.
+
+- O nome tem de 2 a 31 letras sem acento, números, hífen ou sublinhado, e começa por letra. Nomes de protocolo (`https`, `file`, `doi`…) são reservados.
+- O caminho é escrito como no disco, sem `%20`, e não pode ter `..`.
+- Sem a pasta configurada, o bloco de objetos digitais e o painel de pendências avisam qual raiz falta.
+- A pasta fica no armazenamento local do Obsidian para este cofre. Se o cofre for movido ou aberto de novo como outro cofre, informe a pasta outra vez. Requer Obsidian 1.8.7 ou mais novo.
+- Se a raiz for `Z:\Acervo`, um caminho colado como `\\SERVIDOR\…` não é reconhecido como o mesmo lugar, e vice-versa. Cole o caminho na mesma forma da raiz.
+- Em pasta de rede (`\\SERVIDOR\…`), a nota mostra o link, mas não a prévia. Com unidade mapeada, mostra os dois.
+- Usar raízes é opcional: endereços da web, `file://` e caminhos completos continuam funcionando.
 
 ## Documentação
 
@@ -82,7 +111,7 @@ As tabelas do acervo (listas, somas, agrupamentos) ficam com o Bases do Obsidian
 - O plugin **não coleta nem envia dados** e não tem telemetria nem anúncios.
 - **Rede:** o plugin só acessa a internet quando você clica em "Mostrar prévia" num objeto digital com endereço da web. A imagem, o áudio ou o vídeo é então carregado direto do servidor desse endereço, que você mesmo informou na nota. Clicar no link de um objeto digital abre o endereço no navegador ou no programa padrão do sistema.
 - **Arquivos fora do cofre:** no app de computador, a prévia de um objeto digital com endereço de arquivo local (por exemplo `file:///D:/Acervo/fita.mp4`) lê esse arquivo para exibi-lo, sem alterá-lo. A importação lê só os arquivos que você escolhe na janela. O plugin não grava nada fora do cofre.
-- As configurações ficam em `data.json` e guardam apenas preferências; os registros ficam nas notas.
+- As configurações ficam em `data.json` e guardam apenas preferências; os registros ficam nas notas. A pasta de cada raiz externa não vai para `data.json` nem para as notas: fica no armazenamento local do Obsidian neste computador.
 
 ## Checklist de aceitação
 
@@ -96,6 +125,7 @@ Para conferir uma instalação ou uma versão nova, num cofre de teste:
 - [ ] Quantidade, unidade de medida e duração de dois dossiês aparecem somadas no guia da série.
 - [ ] Um vocabulário importado de CSV oferece termos e remissivas no campo de assunto.
 - [ ] A prévia de um objeto digital da web só carrega depois do clique.
+- [ ] Com uma raiz externa configurada, um caminho colado no formulário é gravado como `nome:pasta/arquivo`, e o link abre o arquivo.
 - [ ] A exportação EAD do fundo inteiro abre num editor XML e passa na validação pela DTD da EAD 2002.
 - [ ] A importação desse mesmo arquivo numa pasta nova pula todos os códigos já existentes.
 - [ ] A planilha do modelo, com duas linhas preenchidas, é importada com a hierarquia certa.

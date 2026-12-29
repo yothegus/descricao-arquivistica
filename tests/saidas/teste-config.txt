@@ -1,5 +1,5 @@
 lerConfiguracoes: ["painel","painel","painel","formulario","painel"]
 painel → classe no body: (nenhuma)
-definições: [{"nome":"Edição dos campos","tipo":"dropdown","chave":"modoCampos","opcoes":{"painel":"Painel de propriedades","formulario":"Formulário em janela"}},{"nome":"Vocabulários controlados","acao":"function"},{"nome":"Acréscimos locais às listas do 1.5","acao":"function"}]
+definições: [{"nome":"Edição dos campos","tipo":"dropdown","chave":"modoCampos","opcoes":{"painel":"Painel de propriedades","formulario":"Formulário em janela"}},{"nome":"Vocabulários controlados","acao":"function"},{"nome":"Acréscimos locais às listas do 1.5","acao":"function"},{"nome":"Raízes externas","acao":"function"}]
 após escolher formulário: salvo {"modoCampos":"formulario"} | body: anb-sem-painel-propriedades | leitura: formulario
 após descarregar, body: (nenhuma)

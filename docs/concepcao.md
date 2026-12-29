@@ -7,7 +7,7 @@ O plugin traz para um cofre do Obsidian a descrição arquivística multinível 
 | Princípio | Consequência no plugin |
 | --- | --- |
 | A nota é o registro | Cada descrição, registro de autoridade, instituição ou função é uma nota Markdown. Os campos ficam nas propriedades (frontmatter); os textos longos, no corpo, em seções `## <número> <título>`. |
-| Fonte única de verdade | Nada do acervo fica guardado em `data.json`. As configurações do plugin guardam só preferências: modo de edição dos campos e acréscimos locais às listas do 1.5. |
+| Fonte única de verdade | Nada do acervo fica guardado em `data.json`. As configurações do plugin guardam só preferências: modo de edição dos campos, acréscimos locais às listas do 1.5 e nomes das raízes externas. A pasta de cada raiz é de cada computador e fica no `localStorage`, fora do que se sincroniza. |
 | Sem rede e sem Node | O plugin não usa `fs`, `child_process` nem rede, e roda no computador e no celular. A única exceção é a prévia de objeto digital da web, carregada só quando o usuário clica (ver o README). |
 | Vínculos por link | Nível superior, produtor, custodiadora, colecionador e funções são links `[[nota]]`. O arranjo é a árvore desses links, não a estrutura de pastas. |
 | Normas como esquema | O esquema em `src/esquema` define campos, seções, obrigatoriedade por nível, listas fechadas e a correspondência com ISAD(G) e RiC-O. Validação, formulário, guia, exportação e documentação leem o mesmo esquema. |

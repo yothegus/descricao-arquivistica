@@ -1,0 +1,68 @@
+# Uso pessoal: nenhuma raiz configurada
+  doc.pdf → https://exemplo.org/doc.pdf
+  Ofício 12.pdf → file:///C:/Acervo/Of%C3%ADcio%2012.pdf
+  Fita → file:///D:/V%C3%ADdeos/fita%201.mkv
+  x.mp4 → file:///C:/Acervo/x.mp4
+  (sem link) → null | Endereço não reconhecido: Anexos/interno.pdf
+ok web, file:// e caminho do Windows abrem como antes
+ok caminho interno do cofre: mesma resposta de antes (não é endereço)
+ok nada gravado: nem data.json, nem localStorage, nem notas
+ok data.json antigo, sem o campo novo, é lido
+ok data.json adulterado: só nomes válidos
+# Raiz usada na nota e não configurada aqui
+  PROCLAMAÇÃO DE ASPIRANTES A CONFRADES E OU CONSÓCIAS.pdf | acervo:Década de 70 (Original)/PROCLAMAÇÃO DE ASPIRANTES A CONFRADES E OU CONSÓCIAS.pdf | Raiz externa "acervo" não configurada neste computador. Informe a pasta em Configurações do plugin → Raízes externas.
+ok mostra o nome, o caminho e o aviso, sem link nem mídia
+ok validação: um aviso por raiz, nenhum erro
+# Computador A: configurar pela tela
+ok configurações dizem que a pasta vale só para este computador
+ok definições para o Obsidian 1.13
+ok raiz usada nas notas já aparece na lista
+ok caminho incompleto: não salva e explica
+  acervo:foto.jpg abre file:///Z:/Acervo/foto.jpg
+ok nome reservado recusado
+ok linha nova preenchida entra ao salvar, sem clicar em Acrescentar
+  localStorage: {"acervo":"Z:\\Acervo","hd":"E:\\"}
+  data.json: {"modoCampos":"painel","listasLocais":{"especies":[],"formatosFisicos":[],"formatosDigitais":[],"codecs":[]},"raizesExternas":["acervo","hd"]}
+ok bloco aberto é redesenhado ao salvar
+ok parênteses do link codificados para o Markdown
+ok prévia da imagem pelo prefixo de recursos locais
+ok validação sem aviso com a raiz configurada
+# Formulário: colar caminho do Windows
+ok caminho sem raiz continua recusado
+  dica do item: "acervo:Fotos/1971/praça (norte).jpg\nfile:///Z:/Acervo/Fotos/1971/pra%C3%A7a%20(norte).jpg"
+  gravado: ["acervo:Fotos/1971/praça (norte).jpg","hd:Vídeos/fita 1.mp4","C:/Users/Usuario/fora.pdf"]
+ok dentro da raiz fica relativo; fora, absoluto; sempre com /
+ok itens que já existiam não mudam
+# Computadores B e C: mesmo cofre e mesmo data.json, outra pasta
+ok B: antes de configurar, avisa
+ok B: abre em Y:\OutroCaminho
+ok B: raiz sem pasta aqui continua na lista compartilhada
+ok C: antes de configurar, avisa
+ok C: abre em \\SERVIDOR\Patrimonio
+  rede: file://servidor/Patrimonio/Fotos/1970/catedral.jpg | Prévia indisponível aqui: pasta de rede, ou arquivo do computador aberto no celular.
+ok C: link de rede sim, prévia não, com explicação
+ok C: raiz sem pasta aqui continua na lista compartilhada
+ok notas idênticas nos três computadores
+# data.json nunca recebe a pasta física
+ok nenhuma gravação tem pasta deste computador
+ok só os nomes
+# EAD: caminho lógico, ida e volta
+  <dao linktype="simple" href="acervo:D%C3%A9cada%20de%2070%20(Original)/PROCLAMA%C3%87%C3%83O%20DE%20ASPIRANTES%20A%20CONFRADES%20E%20OU%20CONS%C3%93CIAS.pdf" title="PROCLAMAÇÃO DE ASPIRANTES A CONFRADES E OU CONSÓCIAS.pdf" actuate="onrequest" show="new"/>
+  <dao linktype="simple" href="acervo:Fotos/1970/catedral.jpg" title="Catedral" actuate="onrequest" show="new"/>
+  <dao linktype="simple" href="acervo:Fotos/1970/torre.jpg" title="torre.jpg" actuate="onrequest" show="new"/>
+  <dao linktype="simple" href="acervo:Fotos/1971/pra%C3%A7a%20(norte).jpg" title="praça (norte).jpg" actuate="onrequest" show="new"/>
+  <dao linktype="simple" href="hd:V%C3%ADdeos/fita%201.mp4" title="fita 1.mp4" actuate="onrequest" show="new"/>
+  <dao linktype="simple" href="file:///C:/Users/Usuario/fora.pdf" title="fora.pdf" actuate="onrequest" show="new"/>
+ok href sem barra invertida, sem espaço e sem a pasta deste computador
+  relido: ["acervo:Década de 70 (Original)/PROCLAMAÇÃO DE ASPIRANTES A CONFRADES E OU CONSÓCIAS.pdf","[Catedral](acervo:Fotos/1970/catedral.jpg)","acervo:Fotos/1970/torre.jpg","acervo:Fotos/1971/praça (norte).jpg","hd:Vídeos/fita 1.mp4","file:///C:/Users/Usuario/fora.pdf"]
+ok reimportar devolve os mesmos caminhos legíveis
+# Importação por planilha: com e sem raiz neste computador
+  com raiz: ["acervo:Atas/ata 1.pdf","acervo:Fotos/a.jpg","C:/Fora/b.pdf","https://exemplo.org/c.pdf"]
+  sem raiz: ["Z:/Acervo/Atas/ata 1.pdf","acervo:Fotos/a.jpg","C:/Fora/b.pdf","https://exemplo.org/c.pdf"]
+ok planilha: arquivo dentro da raiz fica relativo
+ok planilha: sem raiz, caminho absoluto preservado
+ok planilha: endereço não reconhecido continua avisado
+# Remover a raiz
+ok remover tira do localStorage e do data.json
+ok notas não mudam ao remover
+FALHAS: 0

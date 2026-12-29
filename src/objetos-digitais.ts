@@ -2,7 +2,10 @@
 import { App, Component, MarkdownRenderChild, MarkdownRenderer, Notice, Platform, Plugin, TFile, setIcon } from "obsidian";
 import { BLOCO_OBJETOS, LINGUAGEM_OBJETOS, comBloco, temBloco } from "./modelos";
 import { escolherIcone } from "./icones";
-import { itensDe, lerObjetoDigital, textoDe, type ObjetoDigital } from "./valores";
+import { textoLogico } from "./caminhos";
+import { lerRaizes, textoRaizAusente, uriNesteComputador } from "./raizes";
+import { itensDe, lerObjetoDigital, textoDe } from "./valores";
+import { aoMudarVocabularios } from "./vocabulario";
 
 /** Linguagem do bloco de código que mostra, na nota, os objetos digitais do campo objetos_digitais. */
 export const LINGUAGEM_BLOCO = LINGUAGEM_OBJETOS;
@@ -50,9 +53,9 @@ export function enderecoDePrevia(uri: string): { readonly src: string; readonly 
  * Link Markdown no formato que o Obsidian abre no programa padrão: endereço normalizado, com
  * barras normais e %20 (file:///C:/Pasta/Nome%20do%20arquivo.pdf). Parênteses codificados.
  */
-function linkMarkdown(objeto: ObjetoDigital): string {
-	const rotulo = objeto.rotulo.replace(/([\\[\]])/g, "\\$1");
-	return `[${rotulo}](${objeto.uri.replace(/\(/g, "%28").replace(/\)/g, "%29")})`;
+function linkMarkdown(texto: string, uri: string): string {
+	const rotulo = texto.replace(/([\\[\]])/g, "\\$1");
+	return `[${rotulo}](${uri.replace(/\(/g, "%28").replace(/\)/g, "%29")})`;
 }
 
 function iconeDe(midia: Midia | null): string {
@@ -86,6 +89,7 @@ export async function desenharObjetos(app: App, pai: HTMLElement, origem: string
 		pai.createDiv({ cls: "anb-od-vazio", text: "Objetos digitais: nenhum endereço preenchido." });
 		return;
 	}
+	const raizes = lerRaizes(app);
 	for (const valor of valores) {
 		const objeto = lerObjetoDigital(valor);
 		const item = pai.createDiv({ cls: "anb-od-item" });
@@ -93,12 +97,22 @@ export async function desenharObjetos(app: App, pai: HTMLElement, origem: string
 			item.createDiv({ cls: "anb-od-aviso", text: `Endereço não reconhecido: ${valor}` });
 			continue;
 		}
-		const midia = midiaDe(objeto.uri);
+		// Caminho com raiz externa vira o endereço do arquivo neste computador; a nota não muda.
+		const uri = uriNesteComputador(objeto, raizes);
+		const midia = midiaDe(uri ?? objeto.uri);
 		const cabeca = item.createDiv({ cls: "anb-od-cabeca" });
 		setIcon(cabeca.createSpan({ cls: "anb-od-icone" }), iconeDe(midia));
-		await MarkdownRenderer.render(app, linkMarkdown(objeto), cabeca.createDiv({ cls: "anb-od-link" }), origem, dono);
+		if (uri === null) {
+			cabeca.createDiv({ cls: "anb-od-link", text: objeto.rotulo });
+			if (objeto.externo !== undefined) {
+				item.createDiv({ cls: "anb-od-nota", text: textoLogico(objeto.externo) });
+				item.createDiv({ cls: "anb-od-aviso", text: textoRaizAusente(objeto.externo) });
+			}
+			continue;
+		}
+		await MarkdownRenderer.render(app, linkMarkdown(objeto.rotulo, uri), cabeca.createDiv({ cls: "anb-od-link" }), origem, dono);
 		if (midia === null) continue;
-		const fonte = enderecoDePrevia(objeto.uri);
+		const fonte = enderecoDePrevia(uri);
 		const area = item.createDiv({ cls: "anb-od-previa" });
 		if (fonte === null) {
 			area.createDiv({ cls: "anb-od-nota", text: "Prévia indisponível aqui: pasta de rede, ou arquivo do computador aberto no celular." });
@@ -114,7 +128,7 @@ export async function desenharObjetos(app: App, pai: HTMLElement, origem: string
 	}
 }
 
-/** Bloco ```objetos-digitais```: redesenha só quando o campo objetos_digitais muda. */
+/** Bloco ```objetos-digitais```: redesenha só quando o campo objetos_digitais ou as raízes externas mudam. */
 class BlocoObjetos extends MarkdownRenderChild {
 	private assinatura: string | null = null;
 	private desenho: Component | null = null;
@@ -134,13 +148,14 @@ class BlocoObjetos extends MarkdownRenderChild {
 				if (arquivo.path === this.origem) this.desenhar();
 			}),
 		);
+		this.register(aoMudarVocabularios(() => this.desenhar()));
 	}
 
 	private desenhar(): void {
 		const arquivo = this.app.vault.getAbstractFileByPath(this.origem);
 		const fm = arquivo instanceof TFile ? this.app.metadataCache.getFileCache(arquivo)?.frontmatter : undefined;
 		const valores = itensDe(fm?.["objetos_digitais"]).map(textoDe).filter((v) => v !== "");
-		const assinatura = JSON.stringify(valores);
+		const assinatura = JSON.stringify([valores, [...lerRaizes(this.app)]]);
 		if (assinatura === this.assinatura) return;
 		this.assinatura = assinatura;
 		// Componente novo a cada desenho: o anterior (e o que o Markdown registrou nele) é descarregado.

@@ -29,7 +29,7 @@ A correspondência é a inversa da exportação (ver [exportacao.md](exportacao.
 - **Código de referência:** `unitid` que já começa com o código do país é usado como está. Senão, o código é composto com o do nível superior e um ponto (`BR GMM AV` + `TUP` → `BR GMM AV.TUP`); na raiz, com `@countrycode` e `@repositorycode`.
 - **Medidas:** o `extent` com unidade vira medida estruturada só no nível mais baixo que a traz. Acima dele, as quantidades são somas e o plugin as recalcula.
 - **Pontos de acesso:** `subject` (com `altrender="evento"` ou `"periodo"`), `geogname`, nomes e `function`. Outros, como `occupation`, ficam de fora e aparecem como aviso.
-- **Objetos digitais:** `dao` e `daoloc`, com `href` com ou sem o namespace XLink.
+- **Objetos digitais:** `dao` e `daoloc`, com `href` com ou sem o namespace XLink. Na EAD e na planilha, arquivo dentro de uma raiz externa deste computador é gravado com o nome dela (`acervo:…`).
 - **Segurança:** o XML é lido pelo próprio Obsidian, sem baixar DTD nem esquema. Arquivos com entidades declaradas no DTD interno (`<!ENTITY>`) e arquivos acima de 50 MB são recusados. EAD3 não é aceito.
 
 ## EAC-CPF → plugin

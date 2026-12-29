@@ -6,7 +6,7 @@ ok fita: formatos físicos e rótulo do suporte
 ok fita: MP4 marcado fora da lista
 ok fita com codec preenchido: codec continua visível
 ok fita sem codec: campo oculto
-aba: Edição dos campos | Vocabulários controlados | Acréscimos locais às listas do 1.5
+aba: Edição dos campos | Vocabulários controlados | Acréscimos locais às listas do 1.5 | Raízes externas
 aviso de repetido: "fita videomagnética" já está na lista.
 chips: Theora
 configurações salvas: {"especies":[{"valor":"cartão de memória","singular":"cartão de memória","plural":"cartões de memória","genero":"eletrônico","digital":true}],"formatosFisicos":[],"formatosDigitais":[],"codecs":["Theora"]} | gravações: 1 | avisos aos painéis: 1

@@ -4,6 +4,7 @@ import { TEXTO_ORFANDADE, caminhoDoLink, construirArvore, primeiroTexto, type No
 import { ESQUEMAS } from "./esquema/index";
 import { IDS_NIVEIS, ehIdNivel, nivelPorId, podeSerPai, type IdNivel } from "./esquema/niveis";
 import { PROPRIEDADES_NATIVAS, type DefPropriedade, type TipoRegistro } from "./esquema/tipos";
+import { lerRaizes, textoRaizAusente, type Raizes } from "./raizes";
 import { isoValida, itensDe, lerObjetoDigital, textoDe, vazio } from "./valores";
 import { FORMATOS_DIGITAIS, FORMATOS_FISICOS, especie, especieDigital } from "./esquema/dimensao";
 import { calcularMedidas, contradicoes, lerDuracao, lerQuantidade, type Medidas } from "./medidas";
@@ -158,11 +159,12 @@ function verificarTermo(p: DefPropriedade, texto: string, aviso: (m: string) => 
 	}
 }
 
-function validarNota(app: App, arquivo: TFile, tipo: TipoRegistro, cache: CachedMetadata, contexto: Contexto | undefined): Pendencia[] {
+function validarNota(app: App, arquivo: TFile, tipo: TipoRegistro, cache: CachedMetadata, contexto: Contexto | undefined, raizes: Raizes): Pendencia[] {
 	const fm: Record<string, unknown> = cache.frontmatter ?? {};
 	const esquema = ESQUEMAS[tipo];
 	const porChave = new Map(esquema.propriedades.map((p) => [p.chave, p]));
 	const saida: Pendencia[] = [];
+	const semPasta = new Set<string>();
 	const erro = (mensagem: string): void => void saida.push({ gravidade: "erro", mensagem });
 	const aviso = (mensagem: string): void => void saida.push({ gravidade: "aviso", mensagem });
 
@@ -222,8 +224,13 @@ function validarNota(app: App, arquivo: TFile, tipo: TipoRegistro, cache: Cached
 					break;
 				case "lista-uri": {
 					// Caminhos do Windows e endereços com espaços são aceitos e normalizados.
-					if (lerObjetoDigital(texto) === null) {
+					const objeto = lerObjetoDigital(texto);
+					if (objeto === null) {
 						aviso(`${rotulo}: "${texto}" não é endereço da web, endereço file:// nem caminho de arquivo do computador.`);
+					} else if (objeto.externo !== undefined && !raizes.has(objeto.externo.raiz) && !semPasta.has(objeto.externo.raiz)) {
+						// Um aviso por raiz, não por arquivo: a nota está certa, falta configurar este computador.
+						semPasta.add(objeto.externo.raiz);
+						aviso(`${rotulo}: ${textoRaizAusente(objeto.externo)}`);
 					}
 					break;
 				}
@@ -334,6 +341,7 @@ function compararResultados(a: ResultadoNota, b: ResultadoNota): number {
 export function validarCofre(app: App): ResultadoValidacao {
 	const arvore = construirArvore(app);
 	const medidas = calcularMedidas(app, [...arvore.raizes, ...arvore.orfas.map((o) => o.no)]);
+	const raizes = lerRaizes(app);
 	const contextos = new Map<string, Contexto>();
 	const estrutura = new Map<string, Pendencia>();
 	const percorrer = (no: NoArvore, pai: NoArvore | null, herdado: boolean): void => {
@@ -390,7 +398,7 @@ export function validarCofre(app: App): ResultadoValidacao {
 		const pendencias = [
 			...(deEstrutura !== undefined ? [deEstrutura] : []),
 			...(repetido !== null ? [repetido] : []),
-			...validarNota(app, arquivo, tipo, cache, contextos.get(arquivo.path)),
+			...validarNota(app, arquivo, tipo, cache, contextos.get(arquivo.path), raizes),
 		];
 		const nivel = textoDe(fm["level"]);
 		const categoria = tipo !== "descricao" ? CATEGORIA_TIPO[tipo] : ehIdNivel(nivel) ? nivelPorId(nivel).rotuloCurto : "?";

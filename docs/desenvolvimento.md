@@ -37,6 +37,7 @@ Para testar num cofre de desenvolvimento, crie a pasta `.obsidian/plugins/descri
 | `src/exportar-ead.ts`, `src/exportar-eac.ts`, `src/xml.ts` | Exportação |
 | `src/importar-*.ts`, `src/importacao*.ts` | Importação de EAD, EAC-CPF e CSV |
 | `src/objetos-digitais.ts` | Bloco de objetos digitais com link e prévia |
+| `src/caminhos.ts`, `src/raizes*.ts` | Caminhos do Windows, de rede, do macOS e do Linux; raízes externas por computador |
 | `templates/` | Modelos das notas novas, embutidos no `main.js` |
 | `tests/` | Testes, simulação da API do Obsidian e saídas de referência |
 | `scripts/` | Geração da documentação e do exemplo, versão, validação de XML |
@@ -45,7 +46,7 @@ Para testar num cofre de desenvolvimento, crie a pasta `.obsidian/plugins/descri
 ## Regras do código
 
 - Sem `fs`, `path`, `child_process` nem rede no plugin: o build usa `platform: "browser"` e falha se um módulo do Node for importado. Scripts e testes podem usar o Node.
-- Registros só no frontmatter das notas. `data.json` guarda apenas configurações.
+- Registros só no frontmatter das notas. `data.json` guarda apenas configurações, e nunca caminhos deste computador: esses vão para `App.saveLocalStorage`.
 - Textos da interface em português do Brasil, com maiúscula só na primeira palavra (a regra `sentence-case` do lint confere).
 - Comentários curtos, em português.
 - Ao mudar o esquema, rode `npm run docs`; ao mudar modelos ou o gerador do exemplo, `npm run exemplo:gerar`. Os testes falham se a documentação ou o exemplo estiverem desatualizados.
@@ -63,6 +64,7 @@ Para testar num cofre de desenvolvimento, crie a pasta `.obsidian/plugins/descri
 | `teste-medidas`, `teste-digital` | Medidas do 1.5, formatos digitais e codecs |
 | `teste-vocab*`, `teste-f7` | Vocabulários (com os CSV de `tests/dados/`) |
 | `teste-exportacao`, `teste-export-modelos`, `teste-comandos-export`, `teste-objetos*` | Exportação EAD e EAC, objetos digitais |
+| `teste-caminhos`, `teste-raizes` | Raízes externas: resolução, conversão, troca de computador, raiz ausente, isolamento do `data.json`, EAD |
 | `teste-importacao` | Importação, ida e volta exportar → importar → exportar, planilha |
 | `teste-documentacao`, `teste-exemplo` | `docs/esquema.md` em dia; cofre de exemplo válido e exportável |
 

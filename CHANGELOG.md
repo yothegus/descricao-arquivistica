@@ -1,5 +1,12 @@
 # Mudanças
 
+## Não lançado
+
+- Raízes externas: objetos digitais fora do cofre podem ser gravados como `acervo:Fotos/1970/catedral.jpg`, e cada computador informa onde a pasta está (unidade, pasta de rede, macOS ou Linux). A pasta fica só no computador, fora das notas e do `data.json`.
+- O formulário e a importação convertem o caminho completo em relativo quando o arquivo está dentro de uma raiz configurada.
+- O bloco de objetos digitais e o painel de pendências avisam quando a raiz usada na nota não tem pasta no computador.
+- O formulário aceita o caminho entre aspas do "Copiar como caminho" do Windows e grava caminhos sempre com `/`.
+
 ## 1.0.1 (2026-12-15)
 
 Ajustes apontados pela revisão automática do diretório de plugins.

@@ -2,11 +2,12 @@ export * from "./mock-obsidian-guia";
 export class Component {
   filhos: Component[] = []; eventos: any[] = []; carregado = false; descarregados = 0;
   load() { this.carregado = true; (this as any).onload?.(); }
-  unload() { this.filhos.forEach((f) => f.unload()); this.carregado = false; Component.descarregados++; }
+  unload() { this.limpezas.forEach((f) => f()); this.filhos.forEach((f) => f.unload()); this.carregado = false; Component.descarregados++; }
   static descarregados = 0;
   addChild<T extends Component>(c: T): T { this.filhos.push(c); c.load(); return c; }
   removeChild(c: Component) { this.filhos = this.filhos.filter((x) => x !== c); c.unload(); }
   registerEvent(e: any) { this.eventos.push(e); }
+  limpezas: any[] = []; register(f: any) { this.limpezas.push(f); }
 }
 export class MarkdownRenderChild extends Component { containerEl: HTMLElement; constructor(el: HTMLElement) { super(); this.containerEl = el; } }
 export const Platform = { isDesktopApp: true, resourcePathPrefix: "app://abc123/" };

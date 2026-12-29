@@ -1,4 +1,5 @@
 // src/importar-xml.ts
+import { decodificar, lerCaminhoLogico, textoLogico } from "./caminhos";
 import { GENEROS_DOCUMENTAIS, SUPORTES } from "./esquema/descricao";
 import { CODECS, ESPECIES, FORMATOS, PLURAL_GENERO } from "./esquema/dimensao";
 import { NIVEIS_DETALHAMENTO } from "./esquema/controle";
@@ -18,7 +19,7 @@ import {
 	type Valor,
 } from "./importacao-modelo";
 import { formatarDuracao, lerDuracao, lerQuantidade } from "./medidas";
-import { ISO_15924, ISO_639_2, isoValida, lerObjetoDigital } from "./valores";
+import { ISO_15924, ISO_639_2, comRotulo, isoValida, lerObjetoDigital } from "./valores";
 import { chaveBusca } from "./vocabulario";
 
 // Leitura de EAD 2002 e EAC-CPF 2010 com o DOMParser do próprio Obsidian (sem rede: DTD e esquema não são carregados).
@@ -367,11 +368,11 @@ function medidaDe(quantidade: number, unidade: string, generos: ReadonlySet<stri
 
 /** Objeto digital no formato gravado pelo plugin: endereço solto ou [rótulo](endereço). */
 function objetoDigital(endereco: string, rotulo: string): string | null {
-	const od = lerObjetoDigital(endereco);
+	// Na EAD o caminho com raiz externa vem codificado (%20); na nota ele fica legível.
+	const od = lerCaminhoLogico(endereco) !== null ? lerObjetoDigital(decodificar(endereco) ?? endereco) : lerObjetoDigital(endereco);
 	if (od === null) return null;
 	const r = rotulo.replace(/[[\]]/g, "").trim();
-	if (r === "" || r === od.rotulo) return od.uri;
-	return /[()]/.test(od.uri) ? `[${r}](<${od.uri}>)` : `[${r}](${od.uri})`;
+	return comRotulo(r === od.rotulo ? "" : r, od.externo !== undefined ? textoLogico(od.externo) : od.uri);
 }
 
 interface Contexto {

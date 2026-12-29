@@ -84,6 +84,32 @@
 	color: var(--text-warning);
 }
 
+/* Raízes externas: a pasta costuma ser um caminho longo */
+.anb-raiz {
+	flex-wrap: wrap;
+}
+
+.anb-raiz .setting-item-info {
+	flex: 1 1 100%;
+	min-width: 0;
+	margin-inline-end: 0;
+	overflow-wrap: anywhere;
+}
+
+.anb-raiz .setting-item-control {
+	flex: 1 1 100%;
+	margin-top: var(--size-4-2);
+}
+
+.anb-raiz .setting-item-control input[type="text"] {
+	flex: 3 1 0;
+	min-width: 0;
+}
+
+.anb-raiz .setting-item-control input[type="text"]:not(:last-of-type) {
+	flex: 1 1 0;
+}
+
 /* Formulário dos campos */
 .anb-sem-painel-propriedades .anb-registro .metadata-container {
 	display: none;

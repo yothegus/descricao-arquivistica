@@ -1,0 +1,126 @@
+# Resolução por tipo de raiz
+ok unidade: file:///Z:/Acervo/D%C3%A9cada%20de%2070%20(Original)/PROCLAMA%C3%87%C3%83O%20DE%20ASPIRANTES%20A%20CONFRADES%20E%20OU%20CONS%C3%93CIAS.pdf
+ok unidade sem barra final: file:///Z:/Acervo/D%C3%A9cada%20de%2070%20(Original)/PROCLAMA%C3%87%C3%83O%20DE%20ASPIRANTES%20A%20CONFRADES%20E%20OU%20CONS%C3%93CIAS.pdf
+ok raiz da unidade (HD externo): file:///E:/D%C3%A9cada%20de%2070%20(Original)/PROCLAMA%C3%87%C3%83O%20DE%20ASPIRANTES%20A%20CONFRADES%20E%20OU%20CONS%C3%93CIAS.pdf
+ok só a letra da unidade: file:///E:/D%C3%A9cada%20de%2070%20(Original)/PROCLAMA%C3%87%C3%83O%20DE%20ASPIRANTES%20A%20CONFRADES%20E%20OU%20CONS%C3%93CIAS.pdf
+ok separadores mistos: file:///D:/Fotos/Antigas/D%C3%A9cada%20de%2070%20(Original)/PROCLAMA%C3%87%C3%83O%20DE%20ASPIRANTES%20A%20CONFRADES%20E%20OU%20CONS%C3%93CIAS.pdf
+ok entre aspas (Copiar como caminho): file:///C:/Meu%20Acervo%20(HD)/D%C3%A9cada%20de%2070%20(Original)/PROCLAMA%C3%87%C3%83O%20DE%20ASPIRANTES%20A%20CONFRADES%20E%20OU%20CONS%C3%93CIAS.pdf
+ok rede UNC: file://servidor/Patrimonio/Acervo/D%C3%A9cada%20de%2070%20(Original)/PROCLAMA%C3%87%C3%83O%20DE%20ASPIRANTES%20A%20CONFRADES%20E%20OU%20CONS%C3%93CIAS.pdf
+ok rede UNC com barras normais: file://servidor/Patrimonio/D%C3%A9cada%20de%2070%20(Original)/PROCLAMA%C3%87%C3%83O%20DE%20ASPIRANTES%20A%20CONFRADES%20E%20OU%20CONS%C3%93CIAS.pdf
+ok rede por IP, compartilhamento com $ e acento: file://192.168.0.10/D%C3%A9cada$/P%C3%BAblicos/D%C3%A9cada%20de%2070%20(Original)/PROCLAMA%C3%87%C3%83O%20DE%20ASPIRANTES%20A%20CONFRADES%20E%20OU%20CONS%C3%93CIAS.pdf
+ok file:// como raiz: file:///Z:/Meu%20Acervo/D%C3%A9cada%20de%2070%20(Original)/PROCLAMA%C3%87%C3%83O%20DE%20ASPIRANTES%20A%20CONFRADES%20E%20OU%20CONS%C3%93CIAS.pdf
+ok POSIX: file:///mnt/patrimonio/D%C3%A9cada%20de%2070%20(Original)/PROCLAMA%C3%87%C3%83O%20DE%20ASPIRANTES%20A%20CONFRADES%20E%20OU%20CONS%C3%93CIAS.pdf
+ok macOS: file:///Volumes/HD%20Externo/Acervo/D%C3%A9cada%20de%2070%20(Original)/PROCLAMA%C3%87%C3%83O%20DE%20ASPIRANTES%20A%20CONFRADES%20E%20OU%20CONS%C3%93CIAS.pdf
+ok UNC: servidor vira host da URL
+ok pasta recusada: ""
+ok pasta recusada: "Acervo"
+ok pasta recusada: "Acervo\\Fotos"
+ok pasta recusada: "Z:Acervo"
+ok pasta recusada: "\\\\SERVIDOR"
+ok pasta recusada: "\\\\SERVIDOR\\"
+ok pasta recusada: "\\\\?\\C:\\Acervo"
+ok pasta recusada: "\\\\.\\C:\\x"
+ok pasta recusada: "/"
+ok pasta recusada: "https://exemplo.org/acervo"
+ok pasta recusada: "Z:\\Acervo\\..\\..\\Users"
+# Nomes de arquivo difíceis: gravação, leitura e volta ao disco
+ok grava "acervo:Década de 70 (Original)/PROCLAMAÇÃO DE ASPIRANTES A CONFRADES E OU CONSÓCIAS.pdf"
+ok   abre o mesmo arquivo
+ok grava "acervo:100% real.jpg"
+ok   abre o mesmo arquivo
+ok grava "acervo:Foto #12 (cópia).jpg"
+ok   abre o mesmo arquivo
+ok grava "acervo:a%20b.txt"
+ok   abre o mesmo arquivo
+ok grava "acervo:a+b & c=d;e,f@g!'~.png"
+ok   abre o mesmo arquivo
+ok grava "acervo:[1970] ata.pdf"
+ok   abre o mesmo arquivo
+ok grava "acervo:Nº 3 – “aspas”.pdf"
+ok   abre o mesmo arquivo
+ok grava "acervo:pasta/sub pasta/ç ã ü ñ 東京.pdf"
+ok   abre o mesmo arquivo
+ok grava "acervo:Café decomposto.pdf"
+ok   abre o mesmo arquivo
+ok grava "acervo:sem extensão"
+ok   abre o mesmo arquivo
+ok grava "acervo:x:y.pdf"
+ok   abre o mesmo arquivo
+ok separadores mistos na nota
+ok rótulo com parênteses e espaços
+# Conversão de absoluto para relativo
+ok Z:\Acervo\Atas\1970\ata.pdf → acervo:Atas/1970/ata.pdf
+ok z:/acervo/Atas\ata.pdf → acervo:Atas/ata.pdf
+ok "Z:\Acervo\Década de 70 (Original)\a.pdf" → acervo:Década de 70 (Original)/a.pdf
+ok file:///Z:/Acervo/D%C3%A9cada%20de%2070/a.pdf → acervo:Década de 70/a.pdf
+ok file:///Z:\Acervo\Década de 70\a.pdf → acervo:Década de 70/a.pdf
+ok [Ata](<Z:\Acervo\Atas\ata 1.pdf>) → [Ata](<acervo:Atas/ata 1.pdf>)
+ok [Ata](Z:\Acervo\ata.pdf) → [Ata](acervo:ata.pdf)
+ok Z:\Acervo\Fotos\1970\a.jpg → fotos:1970/a.jpg
+ok \\servidor\patrimonio\ACERVO\a b.pdf → rede:a b.pdf
+ok file://servidor/Patrimonio/Acervo/a.pdf → rede:a.pdf
+ok /mnt/patrimonio/Fotos/a.jpg → linux:Fotos/a.jpg
+ok acervo:Fotos\a.jpg → acervo:Fotos/a.jpg
+ok ACERVO:/Fotos/a.jpg → acervo:Fotos/a.jpg
+ok Z:\Acervo2\a.pdf → Z:/Acervo2/a.pdf
+ok Z:\Acervo → Z:/Acervo
+ok C:\Users\Usuario\Foto 1.jpg → C:/Users/Usuario/Foto 1.jpg
+ok C:\Users\Usuario\Foto #1.jpg → file:///C:/Users/Usuario/Foto%20%231.jpg
+ok \\OUTRO\Patrimonio\Acervo\a.pdf → file://outro/Patrimonio/Acervo/a.pdf
+ok /MNT/patrimonio/a.jpg → /MNT/patrimonio/a.jpg
+ok /mnt/patrimonio2/a.jpg → /mnt/patrimonio2/a.jpg
+ok file:///C:\Users\Usuario\a.pdf → file:///C:/Users/Usuario/a.pdf
+ok Z:\Acervo\..\Particular\a.pdf → Z:/Particular/a.pdf
+ok https://exemplo.org/a\b.pdf?x=1#y → https://exemplo.org/a\b.pdf?x=1#y
+ok Fotos/1970/a.jpg → null
+ok acervo:../segredo.pdf → null
+ok arquivo em NFD dentro de raiz em NFC
+# Troca de computador: só o localStorage muda
+ok Z:\Acervo
+ok Y:\OutroCaminho
+ok \\SERVIDOR\Patrimonio
+ok /mnt/patrimonio
+ok nota inalterada nas quatro máquinas
+ok sem raízes, nada fica no localStorage
+ok raiz não configurada: null, sem exceção
+ok localStorage malformado: "texto"
+ok localStorage malformado: 3
+ok localStorage malformado: []
+ok localStorage malformado: {"acervo":5}
+ok localStorage malformado: {"acervo":"sem raiz"}
+ok localStorage malformado: {"Nome Ruim":"Z:\\"}
+ok localStorage malformado: {"https":"Z:\\"}
+ok Obsidian sem o armazenamento local
+# Sintaxe do prefixo
+ok válido: acervo
+ok válido: raiz
+ok válido: hd-2
+ok válido: fotos_70
+ok inválido: "c"
+ok inválido: "https"
+ok inválido: "file"
+ok inválido: "doi"
+ok inválido: "Acervo"
+ok inválido: "década"
+ok inválido: "meu acervo"
+ok inválido: "2020"
+ok inválido: ""
+ok inválido: "constructor:"
+ok não é objeto com raiz: ftp://exemplo.org/x
+ok não é objeto com raiz: mailto:a@b.c
+ok não é objeto com raiz: doi:10.1000/xyz
+ok não é objeto com raiz: urn:isbn:123
+ok não é objeto com raiz: zotero://select/x
+ok não é objeto com raiz: acervo://servidor/x
+ok não é objeto com raiz: acervo:
+ok não é objeto com raiz: acervo: x
+ok não é objeto com raiz: Fotos/a.jpg
+ok não é objeto com raiz: [[foto.jpg]]
+ok não é objeto com raiz: foto.jpg
+ok não é objeto com raiz: acervo:a/../../b
+ok não é objeto com raiz: sem dois pontos
+ok nome igual a membro de objeto não confunde
+ok EAD: URI lógica codificada
+ok texto lógico
+ok uriDeArquivo recusa servidor inválido
+FALHAS: 0

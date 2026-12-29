@@ -1,7 +1,9 @@
 // src/configuracoes.ts
-import { App, Plugin, PluginSettingTab, Setting, type SettingDefinitionItem } from "obsidian";
+import { App, Notice, Plugin, PluginSettingTab, Setting, type SettingDefinitionItem } from "obsidian";
 import { LISTAS_LOCAIS_VAZIAS, definirListasLocais, lerListasLocais, type ListasLocais } from "./esquema/dimensao";
 import { EditarListasLocais } from "./listas-locais";
+import { gravarRaizes, lerNomesDeRaizes, lerRaizes, temArmazenamentoLocal } from "./raizes";
+import { AJUDA_RAIZES, ConfigurarRaizes } from "./raizes-modal";
 import { avisarMudancaDeListas } from "./vocabulario";
 import { abrirConfiguracaoVocabularios } from "./vocabulario-comandos";
 
@@ -12,9 +14,11 @@ export interface Configuracoes {
 	modoCampos: ModoCampos;
 	/** Acréscimos do usuário às listas do 1.5 (espécie, formato, codec). */
 	listasLocais: ListasLocais;
+	/** Só os nomes das raízes externas. As pastas ficam no localStorage de cada computador (raizes.ts). */
+	raizesExternas: readonly string[];
 }
 
-export const PADRAO: Configuracoes = { modoCampos: "painel", listasLocais: LISTAS_LOCAIS_VAZIAS };
+export const PADRAO: Configuracoes = { modoCampos: "painel", listasLocais: LISTAS_LOCAIS_VAZIAS, raizesExternas: [] };
 
 /** No corpo da janela: oculta o painel de propriedades nas notas do plugin. */
 const CLASSE_SEM_PAINEL = "anb-sem-painel-propriedades";
@@ -30,6 +34,7 @@ export function lerConfiguracoes(dados: unknown): Configuracoes {
 	return {
 		modoCampos: lidos.modoCampos === "formulario" ? "formulario" : PADRAO.modoCampos,
 		listasLocais: lerListasLocais(lidos.listasLocais),
+		raizesExternas: lerNomesDeRaizes(lidos.raizesExternas),
 	};
 }
 
@@ -68,6 +73,8 @@ const DESCRICAO_VOCABULARIOS = "Escolha, para cada vocabulário importado, os po
 const NOME_LISTAS = "Acréscimos locais às listas do 1.5";
 const DESCRICAO_LISTAS =
 	"Unidades de medida, formatos e codecs que faltam nas listas do plugin. Gêneros documentais e suportes seguem a NOBRADE e não recebem acréscimos.";
+const NOME_RAIZES = "Raízes externas";
+const DESCRICAO_RAIZES = `Pastas fora do cofre com objetos digitais, para a nota guardar "acervo:Fotos/1970/catedral.jpg" em vez do caminho completo. ${AJUDA_RAIZES}`;
 
 export class AbaConfiguracoes extends PluginSettingTab {
 	constructor(
@@ -87,6 +94,22 @@ export class AbaConfiguracoes extends PluginSettingTab {
 		}).open();
 	}
 
+	private abrirRaizes(): void {
+		if (!temArmazenamentoLocal(this.app)) {
+			new Notice("As raízes externas precisam do Obsidian 1.8.7 ou mais novo.");
+			return;
+		}
+		new ConfigurarRaizes(this.app, lerNomesDeRaizes(this.plugin.configuracoes.raizesExternas), async (raizes, nomes) => {
+			gravarRaizes(this.app, raizes);
+			if (lerRaizes(this.app).size !== raizes.size) throw new Error("o armazenamento local deste computador não aceitou a gravação.");
+			this.plugin.configuracoes.raizesExternas = nomes;
+			await this.plugin.salvarConfiguracoes();
+			// Redesenha os blocos de objetos digitais e o painel de pendências.
+			avisarMudancaDeListas();
+			new Notice(raizes.size === 0 ? "Nenhuma raiz externa neste computador." : `Raízes externas neste computador: ${[...raizes.keys()].join(", ")}.`);
+		}).open();
+	}
+
 	// Obsidian 1.13 ou mais novo: definições declarativas (aparecem na busca das configurações).
 	getSettingDefinitions(): SettingDefinitionItem[] {
 		return [
@@ -97,6 +120,7 @@ export class AbaConfiguracoes extends PluginSettingTab {
 			},
 			{ name: NOME_VOCABULARIOS, desc: DESCRICAO_VOCABULARIOS, action: () => abrirConfiguracaoVocabularios(this.app) },
 			{ name: NOME_LISTAS, desc: DESCRICAO_LISTAS, action: () => this.abrirListas() },
+			{ name: NOME_RAIZES, desc: DESCRICAO_RAIZES, action: () => this.abrirRaizes() },
 		];
 	}
 
@@ -134,5 +158,9 @@ export class AbaConfiguracoes extends PluginSettingTab {
 		};
 		descrever();
 		listas.addButton((b) => b.setButtonText("Editar").onClick(() => this.abrirListas(descrever)));
+		new Setting(containerEl)
+			.setName(NOME_RAIZES)
+			.setDesc(DESCRICAO_RAIZES)
+			.addButton((b) => b.setButtonText("Configurar").onClick(() => this.abrirRaizes()));
 	}
 }

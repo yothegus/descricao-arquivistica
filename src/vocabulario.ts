@@ -440,7 +440,7 @@ export function definirVocabularios(vocabularios: readonly Vocabulario[]): void 
 	for (const ouvinte of ouvintes) ouvinte();
 }
 
-/** Avisa os painéis quando uma lista controlada muda sem troca de vocabulário (acréscimos locais do 1.5). */
+/** Avisa os painéis quando uma lista controlada muda sem troca de vocabulário (acréscimos locais do 1.5) ou mudam as raízes externas. */
 export function avisarMudancaDeListas(): void {
 	for (const ouvinte of ouvintes) ouvinte();
 }
