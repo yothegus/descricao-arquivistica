@@ -6,6 +6,7 @@
 - O formulário e a importação convertem o caminho completo em relativo quando o arquivo está dentro de uma raiz configurada.
 - O bloco de objetos digitais e o painel de pendências avisam quando a raiz usada na nota não tem pasta no computador.
 - O formulário aceita o caminho entre aspas do "Copiar como caminho" do Windows e grava caminhos sempre com `/`.
+- Documentação: guia de implantação e trabalho em equipe (`docs/implantacao.md`).
 
 ## 1.0.1 (2026-12-15)
 

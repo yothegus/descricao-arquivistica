@@ -95,12 +95,14 @@ objetos_digitais:
 - A pasta fica no armazenamento local do Obsidian para este cofre. Se o cofre for movido ou aberto de novo como outro cofre, informe a pasta outra vez. Requer Obsidian 1.8.7 ou mais novo.
 - Se a raiz for `Z:\Acervo`, um caminho colado como `\\SERVIDOR\…` não é reconhecido como o mesmo lugar, e vice-versa. Cole o caminho na mesma forma da raiz.
 - Em pasta de rede (`\\SERVIDOR\…`), a nota mostra o link, mas não a prévia. Com unidade mapeada, mostra os dois.
+- As raízes existem a partir da versão seguinte à 1.0.1 (ver [CHANGELOG](CHANGELOG.md)). Para usá-las em equipe, veja [Implantação e trabalho em equipe](docs/implantacao.md).
 - Usar raízes é opcional: endereços da web, `file://` e caminhos completos continuam funcionando.
 
 ## Documentação
 
 - [Concepção](docs/concepcao.md): princípios e decisões.
 - [Esquema](docs/esquema.md): todos os campos, seções, níveis e listas, com a norma de origem.
+- [Implantação e trabalho em equipe](docs/implantacao.md): cenários para uso individual, equipes distribuídas, órgãos públicos em rede local e preparação para o AtoM; governança e backup.
 - [Exportação](docs/exportacao.md) e [Importação](docs/importacao.md): correspondência com EAD 2002 e EAC-CPF e o modelo de planilha.
 - [Desenvolvimento](docs/desenvolvimento.md) e [Publicação](docs/publicacao.md).
 
