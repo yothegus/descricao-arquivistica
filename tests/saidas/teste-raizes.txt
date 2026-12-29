@@ -62,6 +62,9 @@ ok reimportar devolve os mesmos caminhos legíveis
 ok planilha: arquivo dentro da raiz fica relativo
 ok planilha: sem raiz, caminho absoluto preservado
 ok planilha: endereço não reconhecido continua avisado
+# Obsidian 1.7.2, a versão mínima: sem armazenamento local
+ok o resto do plugin funciona: links antigos abrem e a validação roda
+ok a tela explica a versão necessária e não abre a janela
 # Remover a raiz
 ok remover tira do localStorage e do data.json
 ok notas não mudam ao remover

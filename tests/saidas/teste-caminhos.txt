@@ -90,7 +90,7 @@ ok localStorage malformado: {"acervo":5}
 ok localStorage malformado: {"acervo":"sem raiz"}
 ok localStorage malformado: {"Nome Ruim":"Z:\\"}
 ok localStorage malformado: {"https":"Z:\\"}
-ok Obsidian sem o armazenamento local
+ok Obsidian anterior à 1.8.7: sem raízes, sem exceção
 # Sintaxe do prefixo
 ok válido: acervo
 ok válido: raiz

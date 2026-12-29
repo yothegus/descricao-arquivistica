@@ -1,9 +1,11 @@
 // Caminhos do Windows (unidade e rede), macOS e Linux; raízes externas sem interface.
 import { fileURLToPath } from "node:url";
+import { definirVersaoApi } from "obsidian";
 import { lerCaminhoLogico, lerCaminhoNativo, nomeDeRaizValido, relativo, textoLogico, uriDeArquivo, uriLogica } from "../src/caminhos";
 import { enderecoParaNota, gravarRaizes, lerRaizes, uriNesteComputador } from "../src/raizes";
 import { lerObjetoDigital } from "../src/valores";
 
+definirVersaoApi("1.8.7");
 let falhas = 0;
 const igual = (rot: string, obtido: unknown, esperado: unknown) => {
   const ok = JSON.stringify(obtido) === JSON.stringify(esperado);
@@ -107,7 +109,10 @@ for (const lixo of ["texto", 3, [], { acervo: 5 }, { acervo: "sem raiz" }, { "No
   app.saveLocalStorage("descricao-arquivistica-raizes-externas", lixo);
   igual(`localStorage malformado: ${JSON.stringify(lixo)}`, [...lerRaizes(app)], []);
 }
-igual("Obsidian sem o armazenamento local", [...lerRaizes({} as any)], []);
+definirVersaoApi("1.8.6");
+gravarRaizes({} as any, new Map([["acervo", "Z:\\Acervo"]]));
+igual("Obsidian anterior à 1.8.7: sem raízes, sem exceção", [...lerRaizes({} as any)], []);
+definirVersaoApi("1.8.7");
 
 console.log("# Sintaxe do prefixo");
 for (const nome of ["acervo", "raiz", "hd-2", "fotos_70"]) igual(`válido: ${nome}`, nomeDeRaizValido(nome), true);

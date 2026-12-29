@@ -95,7 +95,7 @@ export class AbaConfiguracoes extends PluginSettingTab {
 	}
 
 	private abrirRaizes(): void {
-		if (!temArmazenamentoLocal(this.app)) {
+		if (!temArmazenamentoLocal()) {
 			new Notice("As raízes externas precisam do Obsidian 1.8.7 ou mais novo.");
 			return;
 		}

@@ -1,5 +1,11 @@
 # Mudanças
 
+## 1.1.1 (2026-12-29)
+
+Ajuste apontado pela revisão automática do diretório de plugins.
+
+- Raízes externas: o acesso ao armazenamento local do Obsidian passa a ser protegido por versão, na forma que a revisão reconhece. O plugin continua funcionando a partir do Obsidian 1.7.2; só as raízes externas pedem a 1.8.7.
+
 ## 1.1.0 (2026-12-29)
 
 - Raízes externas: objetos digitais fora do cofre podem ser gravados como `acervo:Fotos/1970/catedral.jpg`, e cada computador informa onde a pasta está (unidade, pasta de rede, macOS ou Linux). A pasta fica só no computador, fora das notas e do `data.json`.

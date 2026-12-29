@@ -1,5 +1,5 @@
 // src/raizes.ts
-import type { App } from "obsidian";
+import { requireApiVersion, type App } from "obsidian";
 import {
 	juntar,
 	lerCaminhoLogico,
@@ -27,14 +27,15 @@ export function lerPasta(texto: string): CaminhoNativo | null {
 	return pasta !== null && uriDeArquivo(pasta) !== null ? pasta : null;
 }
 
-/** O armazenamento local por cofre é público desde o Obsidian 1.8.7. */
-export function temArmazenamentoLocal(app: App): boolean {
-	return typeof app.saveLocalStorage === "function" && typeof app.loadLocalStorage === "function";
+// O armazenamento local por cofre existe desde o Obsidian 1.8.7. A revisão do diretório só reconhece
+// a proteção com requireApiVersion e o número escrito junto da chamada.
+export function temArmazenamentoLocal(): boolean {
+	return requireApiVersion("1.8.7");
 }
 
 /** Raízes com pasta neste computador; vazio em cofre sem raízes. */
 export function lerRaizes(app: App): Raizes {
-	const dados: unknown = app.loadLocalStorage?.(CHAVE_LOCAL);
+	const dados: unknown = requireApiVersion("1.8.7") ? app.loadLocalStorage(CHAVE_LOCAL) : null;
 	const raizes = new Map<string, string>();
 	if (typeof dados !== "object" || dados === null) return raizes;
 	for (const [nome, pasta] of Object.entries(dados)) {
@@ -44,7 +45,7 @@ export function lerRaizes(app: App): Raizes {
 }
 
 export function gravarRaizes(app: App, raizes: Raizes): void {
-	app.saveLocalStorage?.(CHAVE_LOCAL, raizes.size > 0 ? Object.fromEntries(raizes) : null);
+	if (requireApiVersion("1.8.7")) app.saveLocalStorage(CHAVE_LOCAL, raizes.size > 0 ? Object.fromEntries(raizes) : null);
 }
 
 /** Nomes de raiz de data.json: só os nomes, nunca as pastas. */

@@ -11,7 +11,8 @@ P.createDiv = function (o?: any) { return this.createEl("div", o); }; P.createSp
 P.empty = function () { this.innerHTML = ""; }; P.addClass = function (...c: string[]) { this.classList.add(...c); }; P.removeClass = function (...c: string[]) { this.classList.remove(...c); };
 P.setText = function (t: string) { this.textContent = t; }; P.appendText = function (t: string) { this.appendChild(dom.window.document.createTextNode(t)); };
 P.toggle = function (v: boolean) { this.style.display = v ? "" : "none"; }; P.toggleClass = function (c: string, v: boolean) { this.classList.toggle(c, v); };
-const { TFile, Modal, Notice, Plugin } = require("obsidian");
+const { TFile, Modal, Notice, Plugin, definirVersaoApi } = require("obsidian");
+definirVersaoApi("1.13.0");
 const DescricaoArquivisticaPlugin = require("../src/main").default;
 const { FormularioCampos } = require("../src/formulario");
 const { validarCofre } = require("../src/validacao");
@@ -156,6 +157,15 @@ const avisosDe = (app: any, nota: string) => validarCofre(app).notas.find((n: an
   confere("planilha: arquivo dentro da raiz fica relativo", JSON.stringify(comRaiz.objetos) === JSON.stringify(["acervo:Atas/ata 1.pdf", "acervo:Fotos/a.jpg", "C:/Fora/b.pdf", "https://exemplo.org/c.pdf"]));
   confere("planilha: sem raiz, caminho absoluto preservado", JSON.stringify(semNenhuma.objetos) === JSON.stringify(["Z:/Acervo/Atas/ata 1.pdf", "acervo:Fotos/a.jpg", "C:/Fora/b.pdf", "https://exemplo.org/c.pdf"]));
   confere("planilha: endereço não reconhecido continua avisado", comRaiz.avisos.some((x: string) => /solto\/d\.pdf/.test(x)));
+
+  console.log("# Obsidian 1.7.2, a versão mínima: sem armazenamento local");
+  definirVersaoApi("1.7.2");
+  const antigo = { ...computador(), loadLocalStorage: undefined, saveLocalStorage: undefined }; const pa = await abrirPlugin(antigo, compartilhado);
+  const elAntigo = bloco(pa, "Legada.md"); await espera();
+  confere("o resto do plugin funciona: links antigos abrem e a validação roda", itens(elAntigo)[1]!.href === "file:///C:/Acervo/Of%C3%ADcio%2012.pdf" && avisosDe(antigo, "Externa").length === 2);
+  const abertos = Modal.abertos.length; pa.abas[0].display(); clicar(botao([...pa.abas[0].containerEl.querySelectorAll(".setting-item")].at(-1), "Configurar"));
+  confere("a tela explica a versão necessária e não abre a janela", Modal.abertos.length === abertos && /precisam do Obsidian 1\.8\.7/.test(Notice.ultimas.at(-1)));
+  definirVersaoApi("1.13.0");
 
   console.log("# Remover a raiz");
   const fim = janela(pp); clicar(botao(linhaDe(fim.modal, "hd:"), "Remover")); clicar(botao(fim.modal.contentEl, "Salvar")); await espera();
